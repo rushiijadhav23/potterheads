@@ -9,11 +9,12 @@ export const HOGWARTS_HOUSES = [
 
 export type HogwartsHouse = typeof HOGWARTS_HOUSES[number];
 
-export const HOUSE_ICONS: Record<HogwartsHouse, string> = {
-  Gryffindor: '🦁',
-  Slytherin: '🐍',
-  Hufflepuff: '🦡',
-  Ravenclaw: '🦅',
+// MaterialCommunityIcons names for each house
+export const HOUSE_ICON_NAMES: Record<HogwartsHouse, string> = {
+  Gryffindor: 'shield-sword',
+  Slytherin: 'diamond-stone',
+  Hufflepuff: 'flower-tulip',
+  Ravenclaw: 'feather',
 };
 
 export const HOUSE_MOTTO: Record<HogwartsHouse, string> = {
@@ -41,6 +42,16 @@ export const getHouseAccent = (house: string | null): string => {
   if (normalized.includes('hufflepuff')) return COLORS.hufflepuffAccent;
   if (normalized.includes('ravenclaw')) return COLORS.ravenclawAccent;
   return COLORS.accentGold;
+};
+
+export const getHouseIconName = (house: string | null): string => {
+  if (!house) return 'castle';
+  const normalized = house.toLowerCase();
+  if (normalized.includes('gryffindor')) return 'shield-sword';       // brave & chivalrous
+  if (normalized.includes('slytherin')) return 'diamond-stone';       // cunning & ambitious
+  if (normalized.includes('hufflepuff')) return 'flower-tulip';       // loyal & patient
+  if (normalized.includes('ravenclaw')) return 'feather';             // wise & witty
+  return 'castle';
 };
 
 export const getLightColor = (light: string | null): string => {

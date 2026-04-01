@@ -1,15 +1,9 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React from "react";
-import {
-  Image,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Character } from "../api/potter";
 import { COLORS } from "../constant/colors";
-import { getHouseColor, getHouseAccent, HOUSE_ICONS } from "../constant/houses";
+import { getHouseColor, getHouseAccent } from "../constant/houses";
 import { HouseBadge } from "./house-badge";
 
 interface CharacterCardProps {
@@ -24,15 +18,28 @@ const CharacterCard = ({ character, onPress }: CharacterCardProps) => {
 
   return (
     <TouchableOpacity
-      style={[styles.card, { borderLeftColor: houseAccent, borderLeftWidth: 3 }]}
+      style={[
+        styles.card,
+        { borderLeftColor: houseAccent, borderLeftWidth: 3 },
+      ]}
       onPress={() => onPress(character)}
       activeOpacity={0.75}
     >
-      <View style={[styles.imageContainer, { backgroundColor: houseColor + "33" }]}>
+      <View
+        style={[styles.imageContainer, { backgroundColor: houseColor + "33" }]}
+      >
         {image ? (
-          <Image source={{ uri: image }} style={styles.image} resizeMode="cover" />
+          <Image
+            source={{ uri: image }}
+            style={styles.image}
+            resizeMode="cover"
+          />
         ) : (
-          <MaterialCommunityIcons name="wizard-hat" size={48} color={houseAccent} />
+          <MaterialCommunityIcons
+            name="wizard-hat"
+            size={48}
+            color={houseAccent}
+          />
         )}
       </View>
 
@@ -44,12 +51,23 @@ const CharacterCard = ({ character, onPress }: CharacterCardProps) => {
         {house ? (
           <HouseBadge house={house} size="small" />
         ) : (
-          <Text style={styles.unknown}>🏰 Unknown House</Text>
+          <View style={styles.unknownRow}>
+            <MaterialCommunityIcons
+              name="castle"
+              size={12}
+              color={COLORS.subtext}
+            />
+            <Text style={styles.unknown}>Unknown House</Text>
+          </View>
         )}
 
         {patronus ? (
           <View style={styles.row}>
-            <MaterialCommunityIcons name="ghost" size={12} color={COLORS.accentGoldDim} />
+            <MaterialCommunityIcons
+              name="ghost"
+              size={12}
+              color={COLORS.accentGoldDim}
+            />
             <Text style={styles.detail} numberOfLines={1}>
               {patronus}
             </Text>
@@ -58,8 +76,14 @@ const CharacterCard = ({ character, onPress }: CharacterCardProps) => {
 
         {species && species !== "Human" ? (
           <View style={styles.row}>
-            <MaterialCommunityIcons name="paw" size={12} color={COLORS.subtext} />
-            <Text style={styles.species} numberOfLines={1}>{species}</Text>
+            <MaterialCommunityIcons
+              name="paw"
+              size={12}
+              color={COLORS.subtext}
+            />
+            <Text style={styles.species} numberOfLines={1}>
+              {species}
+            </Text>
           </View>
         ) : null}
       </View>
@@ -123,6 +147,15 @@ const styles = StyleSheet.create({
     fontStyle: "italic",
   },
   species: {
+    color: COLORS.subtext,
+    fontSize: 11,
+  },
+  unknownRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+  },
+  unknown: {
     color: COLORS.subtext,
     fontSize: 11,
   },

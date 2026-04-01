@@ -1,7 +1,8 @@
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { getHouseColor, HOUSE_ICONS } from "../constant/houses";
 import { COLORS } from "../constant/colors";
+import { getHouseColor, getHouseIconName } from "../constant/houses";
 
 interface HouseBadgeProps {
   house: string | null;
@@ -10,13 +11,24 @@ interface HouseBadgeProps {
 
 export const HouseBadge = ({ house, size = "small" }: HouseBadgeProps) => {
   if (!house) return null;
+
   const bg = getHouseColor(house);
-  const icon = HOUSE_ICONS[house as keyof typeof HOUSE_ICONS] ?? "🏰";
+  const iconName = getHouseIconName(house);
   const isLarge = size === "large";
 
   return (
-    <View style={[styles.container, { backgroundColor: bg }, isLarge && styles.large]}>
-      <Text style={isLarge ? styles.iconLarge : styles.iconSmall}>{icon}</Text>
+    <View
+      style={[
+        styles.container,
+        { backgroundColor: bg },
+        isLarge && styles.large,
+      ]}
+    >
+      <MaterialCommunityIcons
+        name={iconName as any}
+        size={isLarge ? 16 : 11}
+        color={COLORS.text}
+      />
       <Text style={[styles.text, isLarge && styles.textLarge]}>{house}</Text>
     </View>
   );
@@ -29,15 +41,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 20,
-    gap: 4,
+    gap: 5,
     alignSelf: "flex-start",
   },
   large: {
     paddingHorizontal: 16,
     paddingVertical: 8,
   },
-  iconSmall: { fontSize: 11 },
-  iconLarge: { fontSize: 16 },
   text: {
     color: COLORS.text,
     fontSize: 11,

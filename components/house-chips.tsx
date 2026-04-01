@@ -1,7 +1,18 @@
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React from "react";
-import { ScrollView, StyleSheet, Text, TouchableOpacity } from "react-native";
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import { COLORS } from "../constant/colors";
-import { getHouseColor, HOGWARTS_HOUSES, HOUSE_ICONS } from "../constant/houses";
+import {
+  getHouseColor,
+  getHouseIconName,
+  HOGWARTS_HOUSES,
+} from "../constant/houses";
 
 interface HouseChipsProps {
   selectedHouse: string | null;
@@ -10,44 +21,81 @@ interface HouseChipsProps {
 
 const HouseChips = ({ selectedHouse, onSelectHouse }: HouseChipsProps) => {
   return (
-    <ScrollView
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      contentContainerStyle={styles.container}
-    >
-      <TouchableOpacity
-        style={[styles.chip, !selectedHouse && styles.allActive]}
-        onPress={() => onSelectHouse(null)}
+    <View style={styles.wrapper}>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.container}
       >
-        <Text style={styles.chipIcon}>🏰</Text>
-        <Text style={[styles.text, !selectedHouse && styles.activeText]}>All</Text>
-      </TouchableOpacity>
+        {/* ── All Chip ── */}
+        <Pressable
+          style={[
+            styles.chip,
+            !selectedHouse && {
+              backgroundColor: COLORS.accentGold,
+              borderColor: COLORS.accentGold,
+            },
+          ]}
+          onPress={() => onSelectHouse(null)}
+        >
+          <MaterialCommunityIcons
+            name="castle"
+            size={14}
+            color={!selectedHouse ? COLORS.background : COLORS.text}
+          />
+          <Text style={[styles.text, !selectedHouse && styles.activeText]}>
+            All
+          </Text>
+        </Pressable>
 
-      {HOGWARTS_HOUSES.map((house) => {
-        const isSelected = selectedHouse === house;
-        const color = getHouseColor(house);
-        return (
-          <TouchableOpacity
-            key={house}
-            style={[styles.chip, isSelected && { backgroundColor: color, borderColor: color }]}
-            onPress={() => onSelectHouse(isSelected ? null : house)}
-          >
-            <Text style={styles.chipIcon}>{HOUSE_ICONS[house]}</Text>
-            <Text style={[styles.text, isSelected && styles.activeText]}>{house}</Text>
-          </TouchableOpacity>
-        );
-      })}
-    </ScrollView>
+        {/* ── House Chips ── */}
+        {HOGWARTS_HOUSES.map((house) => {
+          const isSelected = selectedHouse === house;
+          const color = getHouseColor(house);
+          const iconName = getHouseIconName(house);
+
+          return (
+            <Pressable
+              key={house}
+              style={[
+                styles.chip,
+                isSelected
+                  ? { backgroundColor: color, borderColor: color }
+                  : { backgroundColor: COLORS.card, borderColor: COLORS.border },
+              ]}
+              onPress={() => onSelectHouse(isSelected ? null : house)}
+            >
+              <MaterialCommunityIcons
+                name={iconName as any}
+                size={14}
+                color={COLORS.text}
+              />
+              <Text style={[styles.text, isSelected && styles.activeText]}>
+                {house}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </ScrollView>
+    </View>
   );
 };
 
 export default HouseChips;
 
 const styles = StyleSheet.create({
+  // KEY FIX: wrap in a View with fixed height
+  // this prevents the ScrollView from stretching to fill parent
+  wrapper: {
+    height: 56,
+    justifyContent: "center",
+  },
   container: {
     paddingHorizontal: 16,
-    paddingVertical: 10,
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
+    // NO paddingVertical here — height is controlled by wrapper
   },
   chip: {
     flexDirection: "row",
@@ -56,19 +104,19 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: COLORS.cardBorder,
-    backgroundColor: "transparent",
+    borderColor: COLORS.border,
+    backgroundColor: COLORS.card,
     gap: 6,
+    // KEY FIX: explicitly prevent chip from growing vertically
+    alignSelf: "center",
+    height: 36,
   },
-  allActive: {
-    backgroundColor: COLORS.accentGold,
-    borderColor: COLORS.accentGold,
-  },
-  chipIcon: { fontSize: 13 },
   text: {
-    color: COLORS.subtext,
+    color: COLORS.text,
     fontSize: 13,
     fontWeight: "600",
+    // prevent text from wrapping
+    includeFontPadding: false,
   },
   activeText: {
     color: COLORS.background,
