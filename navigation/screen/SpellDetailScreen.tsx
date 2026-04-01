@@ -45,7 +45,7 @@ const SpellDetailScreen = () => {
             />
           </View>
           {a.incantation ? (
-            <Text style={[styles.incantation, { color: lightColor }]}>
+            <Text style={[styles.incantation, { color: lightColor , fontFamily: FONTS.body}]}>
               "{a.incantation}"
             </Text>
           ) : null}
@@ -70,7 +70,7 @@ const SpellDetailScreen = () => {
         </View>
 
         <View style={styles.content}>
-          <Text style={styles.name}>{a.name}</Text>
+          <Text style={[styles.name, { fontFamily: FONTS.body }]}>{a.name}</Text>
 
           {a.effect ? (
             <View style={styles.effectBox}>
@@ -79,7 +79,7 @@ const SpellDetailScreen = () => {
             </View>
           ) : null}
 
-          <Text style={[styles.sectionTitle, { color: lightColor }]}>
+          <Text style={[styles.sectionTitle,{ color: lightColor }]}>
             📖 Details
           </Text>
           <View style={styles.infoBlock}>
@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   lightDot: { width: 7, height: 7, borderRadius: 4 },
-  lightText: { fontSize: 12, fontWeight: "600" },
+  lightText: { fontSize: 12, fontFamily: FONTS.body },
   content: { padding: 20 },
   name: {
     color: COLORS.text,
@@ -219,7 +219,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 14,
-    fontWeight: "700",
+    fontFamily: FONTS.headingLight,
     marginBottom: 4,
     marginTop: 4,
   },
@@ -240,5 +240,5 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
   },
-  wikiBtnText: { fontSize: 14, fontWeight: "700" },
+  wikiBtnText: { fontSize: 14, fontFamily: FONTS.headingLight },
 });

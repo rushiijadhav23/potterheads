@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
   dedicationText: {
     color: COLORS.textMuted,
     fontSize: 13,
-    fontStyle: "italic",
+    fontFamily: FONTS.bodyItalic,
     lineHeight: 20,
   },
   sectionTitle: {

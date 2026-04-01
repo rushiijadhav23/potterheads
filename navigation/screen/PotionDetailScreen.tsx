@@ -210,7 +210,7 @@ const styles = StyleSheet.create({
   },
   diffText: {
     fontSize: 11,
-    fontWeight: "700",
+    fontFamily: FONTS.bodySemiBold,
     textTransform: "uppercase",
     letterSpacing: 0.5,
   },

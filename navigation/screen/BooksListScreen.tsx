@@ -57,9 +57,9 @@ const BooksListScreen = () => {
               />
               <View style={styles.body}>
                 <View style={styles.orderBadge}>
-                  <Text style={styles.orderText}>
+                  {/* <Text style={styles.orderText}>
                     {item.attributes.order ?? "?"}
-                  </Text>
+                  </Text> */}
                 </View>
                 {item.attributes.cover ? (
                   <Image
