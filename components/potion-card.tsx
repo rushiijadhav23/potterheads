@@ -3,6 +3,7 @@ import React from "react";
 import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Potion } from "../api/potter";
 import { COLORS } from "../constant/colors";
+import { FONTS } from "../constant/fonts";
 
 const DIFF_COLOR: Record<string, string> = {
   beginner: COLORS.beginner,
@@ -109,7 +110,11 @@ const styles = StyleSheet.create({
   },
   image: { width: 50, height: 50 },
   info: { flex: 1, gap: 5 },
-  name: { color: COLORS.text, fontSize: 14, fontWeight: "700" },
+  name: { 
+    color: COLORS.text, 
+    fontSize: 14, 
+    fontFamily: FONTS.headingMedium,
+  },
   diffBadge: {
     alignSelf: "flex-start",
     paddingHorizontal: 8,
@@ -123,5 +128,10 @@ const styles = StyleSheet.create({
     textTransform: "uppercase",
     letterSpacing: 0.5,
   },
-  effect: { color: COLORS.textMuted, fontSize: 12, lineHeight: 17 },
+  effect: { 
+    color: COLORS.textMuted, 
+    fontSize: 12, 
+    fontFamily: FONTS.body,
+    lineHeight: 17 
+  },
 });

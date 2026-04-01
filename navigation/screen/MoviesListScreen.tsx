@@ -14,6 +14,7 @@ import {
 import { getMovies, Movie } from "../../api/potter";
 import AppHeader from "../../components/app-header";
 import { COLORS } from "../../constant/colors";
+import { FONTS } from "../../constant/fonts";
 
 const MoviesListScreen = () => {
   const navigation = useNavigation<any>();
@@ -157,9 +158,17 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   info: { flex: 1, gap: 5 },
-  title: { color: COLORS.text, fontSize: 15, fontWeight: "700" },
+  title: {
+    color: COLORS.text,
+    fontSize: 15,
+    fontFamily: FONTS.headingMedium,
+  },
   metaRow: { flexDirection: "row", alignItems: "center", gap: 5 },
-  meta: { color: COLORS.textMuted, fontSize: 12 },
+  meta: {
+    color: COLORS.textMuted,
+    fontSize: 12,
+    fontFamily: FONTS.body,
+  },
   ratingBadge: {
     alignSelf: "flex-start",
     paddingHorizontal: 8,

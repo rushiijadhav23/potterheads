@@ -4,6 +4,7 @@ import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Spell } from "../api/potter";
 import { COLORS } from "../constant/colors";
 import { getLightColor } from "../constant/houses";
+import { FONTS } from "../constant/fonts";
 
 interface SpellCardProps {
   spell: Spell;
@@ -105,15 +106,16 @@ const styles = StyleSheet.create({
   name: {
     color: COLORS.text,
     fontSize: 14,
-    fontWeight: "700",
+    fontFamily: FONTS.headingMedium,
   },
   incantation: {
     fontSize: 12,
-    fontStyle: "italic",
+    fontFamily: FONTS.bodyItalic,
   },
   effect: {
     color: COLORS.textMuted,
     fontSize: 12,
+    fontFamily: FONTS.body,
     lineHeight: 17,
   },
   categoryRow: {

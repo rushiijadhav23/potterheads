@@ -5,6 +5,7 @@ import { Character } from "../api/potter";
 import { COLORS } from "../constant/colors";
 import { getHouseColor, getHouseLightColor } from "../constant/houses";
 import { HouseBadge } from "./house-badge";
+import { FONTS } from "../constant/fonts";
 
 interface CharacterCardProps {
   character: Character;
@@ -150,8 +151,8 @@ const styles = StyleSheet.create({
   name: {
     color: COLORS.text,
     fontSize: 15,
-    fontWeight: "700",
-    letterSpacing: 0.2,
+    fontFamily: FONTS.headingMedium,  // ← Cinzel
+    letterSpacing: 0.5,
   },
   noHouseRow: {
     flexDirection: "row",
@@ -175,7 +176,7 @@ const styles = StyleSheet.create({
   },
   metaText: {
     color: COLORS.textMuted,
-    fontSize: 11,
-    fontStyle: "italic",
+    fontSize: 12,
+    fontFamily: FONTS.bodyItalic,     // ← Crimson Italic
   },
 });

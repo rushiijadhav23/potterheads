@@ -15,6 +15,7 @@ import MoviesListScreen from "./screen/MoviesListScreen";
 import MovieDetailScreen from "./screen/MovieDetailScreen";
 import BooksListScreen from "./screen/BooksListScreen";
 import BookDetailScreen from "./screen/BookDetailScreen";
+import { FONTS } from "../constant/fonts";
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -82,8 +83,9 @@ const AppNavigator = () => (
       tabBarInactiveTintColor: COLORS.textMuted,
       tabBarLabelStyle: {
         fontSize: 10,
-        fontWeight: "600",
+        fontFamily: FONTS.headingMedium,
         letterSpacing: 0.2,
+        paddingBottom: 4,
       },
       tabBarHideOnKeyboard: true,
       tabBarIcon: ({ focused, color, size }) => {
@@ -141,7 +143,7 @@ const AppNavigator = () => (
       },
     })}
   >
-    <Tab.Screen name="Explore" component={ExploreStack} />
+    <Tab.Screen name="Explore" component={ExploreStack}/>
     <Tab.Screen name="Characters" component={CharactersStack} />
     <Tab.Screen name="Spells" component={SpellsStack} />
     <Tab.Screen name="Potions" component={PotionsStack} />

@@ -11,6 +11,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { COLORS } from "../constant/colors";
+import { FONTS } from "../constant/fonts";
 
 interface AppHeaderProps {
   title: string;
@@ -108,13 +109,14 @@ const styles = StyleSheet.create({
   title: {
     color: COLORS.text,
     fontSize: 20,
-    fontWeight: "700",
-    letterSpacing: 0.3,
+    fontFamily: FONTS.heading,       // ← Cinzel
+    letterSpacing: 1,
   },
   subtitle: {
     color: COLORS.textMuted,
     fontSize: 11,
+    fontFamily: FONTS.body,          // ← Crimson
     marginTop: 1,
-    letterSpacing: 0.2,
+    letterSpacing: 0.3,
   },
 });

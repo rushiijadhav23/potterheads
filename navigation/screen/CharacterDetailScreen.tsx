@@ -17,6 +17,7 @@ import { HouseBadge } from "../../components/house-badge";
 import { InfoRow } from "../../components/info-row";
 import { COLORS } from "../../constant/colors";
 import { getHouseColor, getHouseLightColor } from "../../constant/houses";
+import { FONTS } from "../../constant/fonts";
 
 const CharacterDetailScreen = () => {
   const route = useRoute<any>();
@@ -290,9 +291,10 @@ const styles = StyleSheet.create({
   name: {
     color: COLORS.text,
     fontSize: 26,
-    fontWeight: "800",
+    fontFamily: FONTS.heading,
     textAlign: "center",
     marginBottom: 12,
+    letterSpacing: 1,
   },
   badgeRow: {
     flexDirection: "row",
@@ -310,11 +312,11 @@ const styles = StyleSheet.create({
   },
   speciesText: { color: COLORS.textMuted, fontSize: 12, fontWeight: "600" },
   sectionTitle: {
-    fontSize: 14,
-    fontWeight: "700",
+    fontSize: 13,
+    fontFamily: FONTS.headingMedium,
     marginBottom: 4,
     marginTop: 20,
-    letterSpacing: 0.3,
+    letterSpacing: 0.5,
   },
   infoBlock: {
     backgroundColor: COLORS.card,
@@ -332,7 +334,11 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: COLORS.border,
   },
-  listText: { color: COLORS.text, fontSize: 13 },
+  listText: {
+    color: COLORS.text,
+    fontSize: 13,
+    fontFamily: FONTS.body,
+  },
   wikiBtn: {
     flexDirection: "row",
     alignItems: "center",
@@ -343,5 +349,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     marginTop: 20,
   },
-  wikiBtnText: { fontSize: 14, fontWeight: "700" },
+  wikiBtnText: {
+    fontSize: 14,
+    fontFamily: FONTS.headingLight,
+  },
 });

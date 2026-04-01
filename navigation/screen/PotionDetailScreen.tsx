@@ -15,6 +15,7 @@ import { Potion } from "../../api/potter";
 import AppHeader from "../../components/app-header";
 import { InfoRow } from "../../components/info-row";
 import { COLORS } from "../../constant/colors";
+import { FONTS } from "../../constant/fonts";
 
 const DIFF_COLOR: Record<string, string> = {
   beginner: COLORS.beginner,
@@ -217,8 +218,9 @@ const styles = StyleSheet.create({
   name: {
     color: COLORS.text,
     fontSize: 24,
-    fontWeight: "800",
+    fontFamily: FONTS.heading,
     textAlign: "center",
+    letterSpacing: 1,
     marginBottom: 16,
   },
   box: {
@@ -233,15 +235,21 @@ const styles = StyleSheet.create({
   boxLabel: {
     color: COLORS.textMuted,
     fontSize: 10,
+    fontFamily: FONTS.bodySemiBold,
     textTransform: "uppercase",
     letterSpacing: 1,
   },
-  boxText: { color: COLORS.text, fontSize: 13, lineHeight: 21 },
+  boxText: {
+    color: COLORS.text,
+    fontSize: 13,
+    fontFamily: FONTS.body,
+    lineHeight: 21,
+  },
   sectionTitle: {
     fontSize: 14,
-    fontWeight: "700",
+    fontFamily: FONTS.headingMedium,
     marginBottom: 4,
-    marginTop: 8,
+    marginTop: 4,
   },
   infoBlock: {
     backgroundColor: COLORS.card,
@@ -261,5 +269,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     marginTop: 8,
   },
-  wikiBtnText: { fontSize: 14, fontWeight: "700" },
+  wikiBtnText: {
+    fontSize: 14,
+    fontFamily: FONTS.headingLight,
+  },
 });

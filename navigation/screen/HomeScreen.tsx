@@ -15,6 +15,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Character, getCharacters, getSpells, Spell } from "../../api/potter";
 import { COLORS } from "../../constant/colors";
+import { FONTS } from "../../constant/fonts";
 
 const QUOTES = [
   "It does not do to dwell on dreams and forget to live.",
@@ -92,7 +93,7 @@ const HomeScreen = () => {
 
           {/* ── Nav Tiles ── */}
           <Text style={styles.sectionTitle}>Explore</Text>
-          <View style={styles.tilesRow}> 
+          <View style={styles.tilesRow}>
             {NAV_TILES.map((tile) => (
               <TouchableOpacity
                 key={tile.label}
@@ -242,13 +243,18 @@ const styles = StyleSheet.create({
     paddingTop: 20,
     paddingBottom: 16,
   },
-  headerSub: { color: COLORS.textMuted, fontSize: 12, letterSpacing: 0.4 },
   headerTitle: {
     color: COLORS.gold,
     fontSize: 22,
-    fontWeight: "800",
-    letterSpacing: 0.3,
+    fontFamily: FONTS.heading, // ← main title
+    letterSpacing: 1.5,
     marginTop: 2,
+  },
+  headerSub: {
+    color: COLORS.textMuted,
+    fontSize: 12,
+    fontFamily: FONTS.body,
+    letterSpacing: 0.4,
   },
   crestBox: {
     width: 50,
@@ -277,8 +283,8 @@ const styles = StyleSheet.create({
   quoteText: {
     color: COLORS.textMuted,
     fontSize: 13,
-    fontStyle: "italic",
-    lineHeight: 20,
+    fontFamily: FONTS.bodyItalic,     // ← quote in italic
+    lineHeight: 21,
     flex: 1,
   },
   sectionRow: {
@@ -290,10 +296,11 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     color: COLORS.text,
-    fontSize: 16,
-    fontWeight: "700",
+    fontSize: 15,
+    fontFamily: FONTS.headingMedium,
     paddingHorizontal: 16,
     marginBottom: 12,
+    letterSpacing: 0.8,
   },
   seeAll: { color: COLORS.gold, fontSize: 13 },
   tilesRow: {
@@ -324,8 +331,8 @@ const styles = StyleSheet.create({
   tileLabel: {
     color: COLORS.textMuted,
     fontSize: 9,
+    fontFamily: FONTS.body,
     textAlign: "center",
-    fontWeight: "600",
   },
   hList: { paddingHorizontal: 16, gap: 10, marginBottom: 28 },
   charCard: {
@@ -345,7 +352,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   charInfo: { padding: 8, gap: 3 },
-  charName: { color: COLORS.text, fontSize: 11, fontWeight: "700" },
+  charName: {
+    color: COLORS.text,
+    fontSize: 11,
+    fontFamily: FONTS.headingLight,
+  },
   charHouse: { color: COLORS.textMuted, fontSize: 10 },
   spellsBox: { marginHorizontal: 16, gap: 8, marginBottom: 16 },
   spellRow: {
@@ -358,11 +369,15 @@ const styles = StyleSheet.create({
     padding: 12,
     gap: 10,
   },
-  spellName: { color: COLORS.text, fontSize: 13, fontWeight: "600" },
+  spellName: {
+    color: COLORS.text,
+    fontSize: 13,
+    fontFamily: FONTS.headingLight,
+  },
   spellIncant: {
     color: COLORS.goldDim,
     fontSize: 11,
-    fontStyle: "italic",
+    fontFamily: FONTS.bodyItalic,
     marginTop: 2,
   },
 });

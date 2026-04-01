@@ -8,6 +8,7 @@ import {
   View,
 } from "react-native";
 import { COLORS } from "../constant/colors";
+import { FONTS } from "../constant/fonts";
 
 interface SearchInputProps extends TextInputProps {
   onClear?: () => void;
@@ -52,6 +53,7 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     color: COLORS.text,
+    fontFamily: FONTS.body,
     fontSize: 14,
     height: "100%",
   },

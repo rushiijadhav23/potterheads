@@ -15,6 +15,7 @@ import AppHeader from "../../components/app-header";
 import { InfoRow } from "../../components/info-row";
 import { COLORS } from "../../constant/colors";
 import { getLightColor } from "../../constant/houses";
+import { FONTS } from "../../constant/fonts";
 
 const SpellDetailScreen = () => {
   const route = useRoute<any>();
@@ -170,7 +171,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     borderWidth: 1,
   },
-  incantation: { fontSize: 20, fontStyle: "italic", fontWeight: "700" },
+  incantation: {
+    fontSize: 20,
+    fontFamily: FONTS.bodyItalic,
+    fontWeight: "700",
+  },
   lightBadge: {
     flexDirection: "row",
     alignItems: "center",
@@ -186,9 +191,10 @@ const styles = StyleSheet.create({
   name: {
     color: COLORS.text,
     fontSize: 24,
-    fontWeight: "800",
+    fontFamily: FONTS.heading,
     textAlign: "center",
     marginBottom: 16,
+    letterSpacing: 1,
   },
   effectBox: {
     backgroundColor: COLORS.card,
@@ -205,7 +211,12 @@ const styles = StyleSheet.create({
     textTransform: "uppercase",
     letterSpacing: 1,
   },
-  effectText: { color: COLORS.text, fontSize: 13, lineHeight: 21 },
+  effectText: {
+    color: COLORS.text,
+    fontSize: 13,
+    fontFamily: FONTS.body,
+    lineHeight: 21,
+  },
   sectionTitle: {
     fontSize: 14,
     fontWeight: "700",

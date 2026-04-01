@@ -15,6 +15,7 @@ import { Movie } from "../../api/potter";
 import AppHeader from "../../components/app-header";
 import { InfoRow } from "../../components/info-row";
 import { COLORS } from "../../constant/colors";
+import { FONTS } from "../../constant/fonts";
 
 const MovieDetailScreen = () => {
   const route = useRoute<any>();
@@ -180,7 +181,7 @@ const MovieDetailScreen = () => {
                 onPress={() => Linking.openURL(a.wiki!)}
               >
                 <Ionicons name="globe-outline" size={18} color={COLORS.gold} />
-                <Text style={[styles.btnText, { color: COLORS.gold }]}>
+                <Text style={[styles.wikiBtnText, { color: COLORS.gold }]}>
                   Wiki
                 </Text>
               </TouchableOpacity>
@@ -209,9 +210,10 @@ const styles = StyleSheet.create({
   content: { padding: 20 },
   name: {
     color: COLORS.text,
-    fontSize: 22,
-    fontWeight: "800",
+    fontSize: 24,
+    fontFamily: FONTS.heading,
     textAlign: "center",
+    letterSpacing: 1,
     marginBottom: 16,
   },
   box: {
@@ -223,19 +225,24 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     gap: 6,
   },
+  boxText: {
+    color: COLORS.text,
+    fontSize: 13,
+    fontFamily: FONTS.body,
+    lineHeight: 21,
+  },
   boxLabel: {
     color: COLORS.textMuted,
     fontSize: 10,
+    fontFamily: FONTS.bodySemiBold,
     textTransform: "uppercase",
     letterSpacing: 1,
   },
-  boxText: { color: COLORS.text, fontSize: 13, lineHeight: 21 },
   sectionTitle: {
     fontSize: 14,
-    fontWeight: "700",
+    fontFamily: FONTS.headingMedium,
     marginBottom: 4,
     marginTop: 4,
-    color: COLORS.gold,
   },
   infoBlock: {
     backgroundColor: COLORS.card,
@@ -256,5 +263,9 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
   },
-  btnText: { fontSize: 13, fontWeight: "700" },
+  btnText: { fontSize: 13, fontFamily: FONTS.headingLight },
+  wikiBtnText: {
+    fontSize: 14,
+    fontFamily: FONTS.headingLight,
+  },
 });

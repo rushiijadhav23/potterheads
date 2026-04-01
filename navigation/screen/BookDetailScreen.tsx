@@ -15,6 +15,7 @@ import { Book } from "../../api/potter";
 import AppHeader from "../../components/app-header";
 import { InfoRow } from "../../components/info-row";
 import { COLORS } from "../../constant/colors";
+import { FONTS } from "../../constant/fonts";
 
 const BookDetailScreen = () => {
   const route = useRoute<any>();
@@ -151,9 +152,10 @@ const styles = StyleSheet.create({
   content: { padding: 20 },
   name: {
     color: COLORS.text,
-    fontSize: 22,
-    fontWeight: "800",
+    fontSize: 24,
+    fontFamily: FONTS.heading,
     textAlign: "center",
+    letterSpacing: 1,
     marginBottom: 16,
   },
   box: {
@@ -165,13 +167,19 @@ const styles = StyleSheet.create({
     marginBottom: 14,
     gap: 6,
   },
+  boxText: {
+    color: COLORS.text,
+    fontSize: 13,
+    fontFamily: FONTS.body,
+    lineHeight: 21,
+  },
   boxLabel: {
     color: COLORS.textMuted,
     fontSize: 10,
+    fontFamily: FONTS.bodySemiBold,
     textTransform: "uppercase",
     letterSpacing: 1,
   },
-  boxText: { color: COLORS.text, fontSize: 13, lineHeight: 21 },
   dedicationText: {
     color: COLORS.textMuted,
     fontSize: 13,
@@ -180,7 +188,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 14,
-    fontWeight: "700",
+    fontFamily: FONTS.headingMedium,
     marginBottom: 4,
     marginTop: 4,
   },
@@ -202,5 +210,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     marginTop: 8,
   },
-  wikiBtnText: { fontSize: 14, fontWeight: "700" },
+  wikiBtnText: {
+    fontSize: 14,
+    fontFamily: FONTS.headingLight,
+  },
 });

@@ -1,6 +1,7 @@
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { COLORS } from "../constant/colors";
+import { FONTS } from "../constant/fonts";
 
 interface InfoRowProps {
   label: string;
@@ -43,9 +44,9 @@ const styles = StyleSheet.create({
   label: {
     color: COLORS.textMuted,
     fontSize: 12,
-    fontWeight: "600",
+    fontFamily: FONTS.bodySemiBold,
     textTransform: "uppercase",
-    letterSpacing: 0.5,
+    letterSpacing: 0.8,
   },
   value: {
     color: COLORS.text,
@@ -53,5 +54,6 @@ const styles = StyleSheet.create({
     flex: 1,
     textAlign: "right",
     lineHeight: 19,
+    fontFamily: FONTS.body,
   },
 });

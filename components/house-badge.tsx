@@ -2,6 +2,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { COLORS } from "../constant/colors";
+import { FONTS } from "../constant/fonts";
 import {
   getHouseColor,
   getHouseLightColor,
@@ -61,8 +62,8 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 11,
-    fontWeight: "700",
-    letterSpacing: 0.4,
+    fontFamily: FONTS.headingLight,
+    letterSpacing: 0.8,
   },
   labelLarge: {
     fontSize: 14,

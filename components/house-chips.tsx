@@ -8,6 +8,7 @@ import {
   getHouseLightColor,
   HOGWARTS_HOUSES,
 } from "../constant/houses";
+import { FONTS } from "../constant/fonts";
 
 interface HouseChipsProps {
   selectedHouse: string | null;
@@ -128,10 +129,10 @@ const styles = StyleSheet.create({
   },
   chipLabel: {
     color: COLORS.textMuted,
-    fontSize: 11,
-    fontWeight: "600",
+    fontSize: 10,
+    fontFamily: FONTS.headingLight,
     textAlign: "center",
-    letterSpacing: 0.2,
+    letterSpacing: 0.5,
   },
   chipLabelActive: {
     color: COLORS.gold,
