@@ -1,8 +1,14 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { StatusBar } from "expo-status-bar";
-import React, { useEffect, useState } from "react";
-import { ActivityIndicator, FlatList, StyleSheet, Text, View } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  ActivityIndicator,
+  FlatList,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import { getSpells, Spell } from "../../api/potter";
 import AppHeader from "../../components/app-header";
 import SearchInput from "../../components/search-input";
@@ -11,59 +17,86 @@ import { COLORS } from "../../constant/colors";
 
 const SpellsListScreen = () => {
   const navigation = useNavigation<any>();
-  const [spells, setSpells] = useState<Spell[]>([]);
+  const [data, setData] = useState<Spell[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const [search, setSearch] = useState("");
-  const [searchTimeout, setSearchTimeout] = useState<any>(null);
-
-  useEffect(() => { fetchSpells(1, true); }, []);
+  const searchTimer = useRef<any>(null);
 
   useEffect(() => {
-    if (searchTimeout) clearTimeout(searchTimeout);
-    const t = setTimeout(() => fetchSpells(1, true), 500);
-    setSearchTimeout(t);
+    fetchData(1, true);
+  }, []);
+  useEffect(() => {
+    clearTimeout(searchTimer.current);
+    searchTimer.current = setTimeout(() => fetchData(1, true), 500);
   }, [search]);
 
-  const fetchSpells = async (pageNum: number, reset: boolean) => {
-    if (reset) setLoading(true); else setLoadingMore(true);
+  const fetchData = async (pageNum: number, reset: boolean) => {
+    reset ? setLoading(true) : setLoadingMore(true);
     try {
-      const data = await getSpells(pageNum, 20, search);
-      setSpells(reset ? data.data : (prev) => [...prev, ...data.data]);
+      const res = await getSpells(pageNum, 20, search);
+      setData(reset ? res.data : (prev) => [...prev, ...res.data]);
       setPage(pageNum);
-      setHasMore(data.meta.pagination.next !== null);
-    } catch (e) { console.error(e); }
-    finally { setLoading(false); setLoadingMore(false); }
+      setHasMore(res.meta.pagination.next !== null);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setLoading(false);
+      setLoadingMore(false);
+    }
   };
 
   return (
     <View style={styles.container}>
       <StatusBar style="light" />
       <AppHeader title="Spells" subtitle="Incantations & Enchantments" />
-
       <View style={styles.searchBox}>
-        <SearchInput value={search} onChangeText={setSearch} placeholder="Search spells..." onClear={() => setSearch("")} />
+        <SearchInput
+          value={search}
+          onChangeText={setSearch}
+          placeholder="Search spells..."
+          onClear={() => setSearch("")}
+        />
       </View>
-
       {loading ? (
         <View style={styles.center}>
-          <MaterialCommunityIcons name="auto-fix" size={40} color={COLORS.accentGold} />
+          <MaterialCommunityIcons
+            name="auto-fix"
+            size={40}
+            color={COLORS.gold}
+          />
           <Text style={styles.loadingText}>Casting summoning spell...</Text>
         </View>
       ) : (
         <FlatList
-          data={spells}
-          keyExtractor={(item) => item.id}
+          data={data}
+          keyExtractor={(i) => i.id}
           renderItem={({ item }) => (
-            <SpellCard spell={item} onPress={(s) => navigation.navigate("SpellDetail", { spell: s })} />
+            <SpellCard
+              spell={item}
+              onPress={(s) => navigation.navigate("SpellDetail", { spell: s })}
+            />
           )}
           contentContainerStyle={styles.list}
-          onEndReached={() => { if (!loadingMore && hasMore) fetchSpells(page + 1, false); }}
+          onEndReached={() => {
+            if (!loadingMore && hasMore) fetchData(page + 1, false);
+          }}
           onEndReachedThreshold={0.5}
-          ListFooterComponent={loadingMore ? <ActivityIndicator color={COLORS.accentGold} style={{ marginVertical: 12 }} /> : null}
-          ListEmptyComponent={<View style={styles.center}><Text style={styles.emptyText}>✨ No spells found</Text></View>}
+          ListFooterComponent={
+            loadingMore ? (
+              <ActivityIndicator
+                color={COLORS.gold}
+                style={{ marginVertical: 16 }}
+              />
+            ) : null
+          }
+          ListEmptyComponent={
+            <View style={styles.center}>
+              <Text style={styles.emptyText}>No spells found</Text>
+            </View>
+          }
         />
       )}
     </View>
@@ -74,9 +107,15 @@ export default SpellsListScreen;
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.background },
-  searchBox: { padding: 16, paddingBottom: 8 },
+  searchBox: { paddingHorizontal: 16, paddingTop: 14, paddingBottom: 8 },
   list: { padding: 16, paddingTop: 4 },
-  center: { flex: 1, justifyContent: "center", alignItems: "center", gap: 12 },
-  loadingText: { color: COLORS.subtext, fontSize: 13, fontStyle: "italic" },
-  emptyText: { color: COLORS.subtext, fontSize: 15 },
+  center: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 12,
+    paddingTop: 60,
+  },
+  loadingText: { color: COLORS.textMuted, fontSize: 13, fontStyle: "italic" },
+  emptyText: { color: COLORS.textMuted, fontSize: 14 },
 });

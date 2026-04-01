@@ -6,17 +6,20 @@ interface InfoRowProps {
   label: string;
   value: string | null | undefined;
   icon?: React.ReactNode;
+  accent?: string;
 }
 
-export const InfoRow = ({ label, value, icon }: InfoRowProps) => {
+export const InfoRow = ({ label, value, icon, accent }: InfoRowProps) => {
   if (!value) return null;
   return (
     <View style={styles.row}>
-      <View style={styles.labelBox}>
-        {icon}
+      <View style={styles.labelSide}>
+        {icon ?? null}
         <Text style={styles.label}>{label}</Text>
       </View>
-      <Text style={styles.value}>{value}</Text>
+      <Text style={[styles.value, accent ? { color: accent } : null]}>
+        {value}
+      </Text>
     </View>
   );
 };
@@ -24,31 +27,31 @@ export const InfoRow = ({ label, value, icon }: InfoRowProps) => {
 const styles = StyleSheet.create({
   row: {
     flexDirection: "row",
-    justifyContent: "space-between",
     alignItems: "flex-start",
-    paddingVertical: 10,
+    justifyContent: "space-between",
+    paddingVertical: 11,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.cardBorder,
-    gap: 12,
+    borderBottomColor: COLORS.border,
+    gap: 16,
   },
-  labelBox: {
+  labelSide: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
-    width: 110,
+    gap: 7,
+    width: 120,
   },
   label: {
-    color: COLORS.subtext,
+    color: COLORS.textMuted,
     fontSize: 12,
+    fontWeight: "600",
     textTransform: "uppercase",
     letterSpacing: 0.5,
-    fontWeight: "600",
   },
   value: {
     color: COLORS.text,
     fontSize: 13,
     flex: 1,
     textAlign: "right",
-    lineHeight: 18,
+    lineHeight: 19,
   },
 });

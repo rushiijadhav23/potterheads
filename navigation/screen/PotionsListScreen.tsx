@@ -1,8 +1,14 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { StatusBar } from "expo-status-bar";
-import React, { useEffect, useState } from "react";
-import { ActivityIndicator, FlatList, StyleSheet, Text, View } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  ActivityIndicator,
+  FlatList,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import { getPotions, Potion } from "../../api/potter";
 import AppHeader from "../../components/app-header";
 import PotionCard from "../../components/potion-card";
@@ -11,31 +17,35 @@ import { COLORS } from "../../constant/colors";
 
 const PotionsListScreen = () => {
   const navigation = useNavigation<any>();
-  const [potions, setPotions] = useState<Potion[]>([]);
+  const [data, setData] = useState<Potion[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const [search, setSearch] = useState("");
-  const [searchTimeout, setSearchTimeout] = useState<any>(null);
-
-  useEffect(() => { fetchPotions(1, true); }, []);
+  const searchTimer = useRef<any>(null);
 
   useEffect(() => {
-    if (searchTimeout) clearTimeout(searchTimeout);
-    const t = setTimeout(() => fetchPotions(1, true), 500);
-    setSearchTimeout(t);
+    fetchData(1, true);
+  }, []);
+  useEffect(() => {
+    clearTimeout(searchTimer.current);
+    searchTimer.current = setTimeout(() => fetchData(1, true), 500);
   }, [search]);
 
-  const fetchPotions = async (pageNum: number, reset: boolean) => {
-    if (reset) setLoading(true); else setLoadingMore(true);
+  const fetchData = async (pageNum: number, reset: boolean) => {
+    reset ? setLoading(true) : setLoadingMore(true);
     try {
-      const data = await getPotions(pageNum, 20, search);
-      setPotions(reset ? data.data : (prev) => [...prev, ...data.data]);
+      const res = await getPotions(pageNum, 20, search);
+      setData(reset ? res.data : (prev) => [...prev, ...res.data]);
       setPage(pageNum);
-      setHasMore(data.meta.pagination.next !== null);
-    } catch (e) { console.error(e); }
-    finally { setLoading(false); setLoadingMore(false); }
+      setHasMore(res.meta.pagination.next !== null);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setLoading(false);
+      setLoadingMore(false);
+    }
   };
 
   return (
@@ -43,25 +53,52 @@ const PotionsListScreen = () => {
       <StatusBar style="light" />
       <AppHeader title="Potions" subtitle="Brews & Concoctions" />
       <View style={styles.searchBox}>
-        <SearchInput value={search} onChangeText={setSearch} placeholder="Search potions..." onClear={() => setSearch("")} />
+        <SearchInput
+          value={search}
+          onChangeText={setSearch}
+          placeholder="Search potions..."
+          onClear={() => setSearch("")}
+        />
       </View>
       {loading ? (
         <View style={styles.center}>
-          <MaterialCommunityIcons name="bottle-tonic" size={40} color={COLORS.accentGold} />
+          <MaterialCommunityIcons
+            name="bottle-tonic"
+            size={40}
+            color={COLORS.gold}
+          />
           <Text style={styles.loadingText}>Brewing something up...</Text>
         </View>
       ) : (
         <FlatList
-          data={potions}
-          keyExtractor={(item) => item.id}
+          data={data}
+          keyExtractor={(i) => i.id}
           renderItem={({ item }) => (
-            <PotionCard potion={item} onPress={(p) => navigation.navigate("PotionDetail", { potion: p })} />
+            <PotionCard
+              potion={item}
+              onPress={(p) =>
+                navigation.navigate("PotionDetail", { potion: p })
+              }
+            />
           )}
           contentContainerStyle={styles.list}
-          onEndReached={() => { if (!loadingMore && hasMore) fetchPotions(page + 1, false); }}
+          onEndReached={() => {
+            if (!loadingMore && hasMore) fetchData(page + 1, false);
+          }}
           onEndReachedThreshold={0.5}
-          ListFooterComponent={loadingMore ? <ActivityIndicator color={COLORS.accentGold} style={{ marginVertical: 12 }} /> : null}
-          ListEmptyComponent={<View style={styles.center}><Text style={styles.emptyText}>🧪 No potions found</Text></View>}
+          ListFooterComponent={
+            loadingMore ? (
+              <ActivityIndicator
+                color={COLORS.gold}
+                style={{ marginVertical: 16 }}
+              />
+            ) : null
+          }
+          ListEmptyComponent={
+            <View style={styles.center}>
+              <Text style={styles.emptyText}>No potions found</Text>
+            </View>
+          }
         />
       )}
     </View>
@@ -72,9 +109,15 @@ export default PotionsListScreen;
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.background },
-  searchBox: { padding: 16, paddingBottom: 8 },
+  searchBox: { paddingHorizontal: 16, paddingTop: 14, paddingBottom: 8 },
   list: { padding: 16, paddingTop: 4 },
-  center: { flex: 1, justifyContent: "center", alignItems: "center", gap: 12 },
-  loadingText: { color: COLORS.subtext, fontSize: 13, fontStyle: "italic" },
-  emptyText: { color: COLORS.subtext, fontSize: 15 },
+  center: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 12,
+    paddingTop: 60,
+  },
+  loadingText: { color: COLORS.textMuted, fontSize: 13, fontStyle: "italic" },
+  emptyText: { color: COLORS.textMuted, fontSize: 14 },
 });

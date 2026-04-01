@@ -2,19 +2,27 @@ import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { StatusBar } from "expo-status-bar";
 import React, { useEffect, useState } from "react";
-import { ActivityIndicator, FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import {
+  ActivityIndicator,
+  FlatList,
+  Image,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { getMovies, Movie } from "../../api/potter";
 import AppHeader from "../../components/app-header";
 import { COLORS } from "../../constant/colors";
 
 const MoviesListScreen = () => {
   const navigation = useNavigation<any>();
-  const [movies, setMovies] = useState<Movie[]>([]);
+  const [data, setData] = useState<Movie[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     getMovies()
-      .then((d) => setMovies(d.data))
+      .then((r) => setData(r.data))
       .catch(console.error)
       .finally(() => setLoading(false));
   }, []);
@@ -25,48 +33,91 @@ const MoviesListScreen = () => {
       <AppHeader title="Movies" subtitle="The Wizarding World Films" />
       {loading ? (
         <View style={styles.center}>
-          <MaterialCommunityIcons name="film" size={40} color={COLORS.accentGold} />
+          <MaterialCommunityIcons name="film" size={40} color={COLORS.gold} />
           <Text style={styles.loadingText}>Rolling the reel...</Text>
         </View>
       ) : (
         <FlatList
-          data={movies}
-          keyExtractor={(item) => item.id}
+          data={data}
+          keyExtractor={(i) => i.id}
           contentContainerStyle={styles.list}
           renderItem={({ item }) => (
             <TouchableOpacity
               style={styles.card}
-              onPress={() => navigation.navigate("MovieDetail", { movie: item })}
-              activeOpacity={0.75}
+              onPress={() =>
+                navigation.navigate("MovieDetail", { movie: item })
+              }
+              activeOpacity={0.8}
             >
-              {item.attributes.poster ? (
-                <Image source={{ uri: item.attributes.poster }} style={styles.poster} resizeMode="cover" />
-              ) : (
-                <View style={styles.posterPlaceholder}>
-                  <MaterialCommunityIcons name="film" size={36} color={COLORS.accentGoldDim} />
+              <View
+                style={[styles.accentBar, { backgroundColor: COLORS.gold }]}
+              />
+              <View style={styles.body}>
+                {item.attributes.poster ? (
+                  <Image
+                    source={{ uri: item.attributes.poster }}
+                    style={styles.poster}
+                    resizeMode="cover"
+                  />
+                ) : (
+                  <View style={styles.posterFallback}>
+                    <MaterialCommunityIcons
+                      name="film"
+                      size={28}
+                      color={COLORS.goldDim}
+                    />
+                  </View>
+                )}
+                <View style={styles.info}>
+                  <Text style={styles.title} numberOfLines={2}>
+                    {item.attributes.title}
+                  </Text>
+                  {item.attributes.release_date ? (
+                    <View style={styles.metaRow}>
+                      <Ionicons
+                        name="calendar-outline"
+                        size={11}
+                        color={COLORS.textMuted}
+                      />
+                      <Text style={styles.meta}>
+                        {item.attributes.release_date}
+                      </Text>
+                    </View>
+                  ) : null}
+                  {item.attributes.running_time ? (
+                    <View style={styles.metaRow}>
+                      <Ionicons
+                        name="time-outline"
+                        size={11}
+                        color={COLORS.textMuted}
+                      />
+                      <Text style={styles.meta}>
+                        {item.attributes.running_time}
+                      </Text>
+                    </View>
+                  ) : null}
+                  {item.attributes.rating ? (
+                    <View
+                      style={[
+                        styles.ratingBadge,
+                        {
+                          backgroundColor: COLORS.goldDim + "33",
+                          borderColor: COLORS.goldDim,
+                        },
+                      ]}
+                    >
+                      <Text style={styles.ratingText}>
+                        {item.attributes.rating}
+                      </Text>
+                    </View>
+                  ) : null}
                 </View>
-              )}
-              <View style={styles.info}>
-                <Text style={styles.title} numberOfLines={2}>{item.attributes.title}</Text>
-                {item.attributes.release_date ? (
-                  <View style={styles.row}>
-                    <Ionicons name="calendar-outline" size={12} color={COLORS.subtext} />
-                    <Text style={styles.meta}>{item.attributes.release_date}</Text>
-                  </View>
-                ) : null}
-                {item.attributes.running_time ? (
-                  <View style={styles.row}>
-                    <Ionicons name="time-outline" size={12} color={COLORS.subtext} />
-                    <Text style={styles.meta}>{item.attributes.running_time}</Text>
-                  </View>
-                ) : null}
-                {item.attributes.rating ? (
-                  <View style={[styles.ratingBadge]}>
-                    <Text style={styles.rating}>{item.attributes.rating}</Text>
-                  </View>
-                ) : null}
+                <Ionicons
+                  name="chevron-forward"
+                  size={16}
+                  color={COLORS.textDim}
+                />
               </View>
-              <Ionicons name="chevron-forward" size={18} color={COLORS.cardBorder} />
             </TouchableOpacity>
           )}
         />
@@ -80,41 +131,41 @@ export default MoviesListScreen;
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.background },
   center: { flex: 1, justifyContent: "center", alignItems: "center", gap: 12 },
-  loadingText: { color: COLORS.subtext, fontSize: 13, fontStyle: "italic" },
-  list: { padding: 16, gap: 12 },
+  loadingText: { color: COLORS.textMuted, fontSize: 13, fontStyle: "italic" },
+  list: { padding: 16, gap: 10 },
   card: {
-    flexDirection: "row",
     backgroundColor: COLORS.card,
-    borderRadius: 12,
+    borderRadius: 14,
     borderWidth: 1,
-    borderColor: COLORS.cardBorder,
+    borderColor: COLORS.border,
     overflow: "hidden",
-    alignItems: "center",
-    elevation: 4,
+    elevation: 2,
     shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.4,
-    shadowRadius: 6,
-    paddingRight: 12,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.3,
+    shadowRadius: 3,
   },
-  poster: { width: 80, height: 110 },
-  posterPlaceholder: {
-    width: 80, height: 110,
+  accentBar: { height: 3 },
+  body: { flexDirection: "row", alignItems: "center", padding: 12, gap: 12 },
+  poster: { width: 70, height: 95, borderRadius: 8 },
+  posterFallback: {
+    width: 70,
+    height: 95,
+    borderRadius: 8,
     backgroundColor: COLORS.surface,
-    justifyContent: "center", alignItems: "center",
+    justifyContent: "center",
+    alignItems: "center",
   },
-  info: { flex: 1, padding: 14, gap: 6 },
-  title: { color: COLORS.text, fontSize: 16, fontWeight: "bold" },
-  row: { flexDirection: "row", alignItems: "center", gap: 5 },
-  meta: { color: COLORS.subtext, fontSize: 12 },
+  info: { flex: 1, gap: 5 },
+  title: { color: COLORS.text, fontSize: 15, fontWeight: "700" },
+  metaRow: { flexDirection: "row", alignItems: "center", gap: 5 },
+  meta: { color: COLORS.textMuted, fontSize: 12 },
   ratingBadge: {
     alignSelf: "flex-start",
-    backgroundColor: COLORS.accentGoldDim + "44",
-    borderRadius: 6,
     paddingHorizontal: 8,
     paddingVertical: 3,
+    borderRadius: 6,
     borderWidth: 1,
-    borderColor: COLORS.accentGoldDim,
   },
-  rating: { color: COLORS.accentGold, fontSize: 11, fontWeight: "bold" },
+  ratingText: { color: COLORS.gold, fontSize: 10, fontWeight: "700" },
 });

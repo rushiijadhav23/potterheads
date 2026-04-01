@@ -2,19 +2,27 @@ import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { StatusBar } from "expo-status-bar";
 import React, { useEffect, useState } from "react";
-import { ActivityIndicator, FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import {
+  ActivityIndicator,
+  FlatList,
+  Image,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { Book, getBooks } from "../../api/potter";
 import AppHeader from "../../components/app-header";
 import { COLORS } from "../../constant/colors";
 
 const BooksListScreen = () => {
   const navigation = useNavigation<any>();
-  const [books, setBooks] = useState<Book[]>([]);
+  const [data, setData] = useState<Book[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     getBooks()
-      .then((d) => setBooks(d.data))
+      .then((r) => setData(r.data))
       .catch(console.error)
       .finally(() => setLoading(false));
   }, []);
@@ -25,52 +33,93 @@ const BooksListScreen = () => {
       <AppHeader title="Books" subtitle="The Harry Potter Series" />
       {loading ? (
         <View style={styles.center}>
-          <MaterialCommunityIcons name="book-open-page-variant" size={40} color={COLORS.accentGold} />
+          <MaterialCommunityIcons
+            name="book-open-page-variant"
+            size={40}
+            color={COLORS.gold}
+          />
           <Text style={styles.loadingText}>Opening the library...</Text>
         </View>
       ) : (
         <FlatList
-          data={books}
-          keyExtractor={(item) => item.id}
+          data={data}
+          keyExtractor={(i) => i.id}
           contentContainerStyle={styles.list}
           renderItem={({ item }) => (
             <TouchableOpacity
               style={styles.card}
               onPress={() => navigation.navigate("BookDetail", { book: item })}
-              activeOpacity={0.75}
+              activeOpacity={0.8}
             >
-              <View style={styles.orderBadge}>
-                <Text style={styles.orderText}>{item.attributes.order ?? "?"}</Text>
-              </View>
-              {item.attributes.cover ? (
-                <Image source={{ uri: item.attributes.cover }} style={styles.cover} resizeMode="cover" />
-              ) : (
-                <View style={styles.coverPlaceholder}>
-                  <MaterialCommunityIcons name="book" size={32} color={COLORS.accentGoldDim} />
+              <View
+                style={[styles.accentBar, { backgroundColor: COLORS.purple }]}
+              />
+              <View style={styles.body}>
+                <View style={styles.orderBadge}>
+                  <Text style={styles.orderText}>
+                    {item.attributes.order ?? "?"}
+                  </Text>
                 </View>
-              )}
-              <View style={styles.info}>
-                <Text style={styles.title} numberOfLines={2}>{item.attributes.title}</Text>
-                {item.attributes.author ? (
-                  <View style={styles.row}>
-                    <Ionicons name="person-outline" size={12} color={COLORS.subtext} />
-                    <Text style={styles.meta}>{item.attributes.author}</Text>
+                {item.attributes.cover ? (
+                  <Image
+                    source={{ uri: item.attributes.cover }}
+                    style={styles.cover}
+                    resizeMode="cover"
+                  />
+                ) : (
+                  <View style={styles.coverFallback}>
+                    <MaterialCommunityIcons
+                      name="book"
+                      size={28}
+                      color={COLORS.goldDim}
+                    />
                   </View>
-                ) : null}
-                {item.attributes.release_date ? (
-                  <View style={styles.row}>
-                    <Ionicons name="calendar-outline" size={12} color={COLORS.subtext} />
-                    <Text style={styles.meta}>{item.attributes.release_date}</Text>
-                  </View>
-                ) : null}
-                {item.attributes.pages ? (
-                  <View style={styles.row}>
-                    <MaterialCommunityIcons name="book-open" size={12} color={COLORS.subtext} />
-                    <Text style={styles.meta}>{item.attributes.pages} pages</Text>
-                  </View>
-                ) : null}
+                )}
+                <View style={styles.info}>
+                  <Text style={styles.title} numberOfLines={2}>
+                    {item.attributes.title}
+                  </Text>
+                  {item.attributes.author ? (
+                    <View style={styles.metaRow}>
+                      <Ionicons
+                        name="person-outline"
+                        size={11}
+                        color={COLORS.textMuted}
+                      />
+                      <Text style={styles.meta}>{item.attributes.author}</Text>
+                    </View>
+                  ) : null}
+                  {item.attributes.release_date ? (
+                    <View style={styles.metaRow}>
+                      <Ionicons
+                        name="calendar-outline"
+                        size={11}
+                        color={COLORS.textMuted}
+                      />
+                      <Text style={styles.meta}>
+                        {item.attributes.release_date}
+                      </Text>
+                    </View>
+                  ) : null}
+                  {item.attributes.pages ? (
+                    <View style={styles.metaRow}>
+                      <MaterialCommunityIcons
+                        name="book-open"
+                        size={11}
+                        color={COLORS.textMuted}
+                      />
+                      <Text style={styles.meta}>
+                        {item.attributes.pages} pages
+                      </Text>
+                    </View>
+                  ) : null}
+                </View>
+                <Ionicons
+                  name="chevron-forward"
+                  size={16}
+                  color={COLORS.textDim}
+                />
               </View>
-              <Ionicons name="chevron-forward" size={18} color={COLORS.cardBorder} />
             </TouchableOpacity>
           )}
         />
@@ -84,38 +133,35 @@ export default BooksListScreen;
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.background },
   center: { flex: 1, justifyContent: "center", alignItems: "center", gap: 12 },
-  loadingText: { color: COLORS.subtext, fontSize: 13, fontStyle: "italic" },
-  list: { padding: 16, gap: 12 },
+  loadingText: { color: COLORS.textMuted, fontSize: 13, fontStyle: "italic" },
+  list: { padding: 16, gap: 10 },
   card: {
-    flexDirection: "row",
     backgroundColor: COLORS.card,
-    borderRadius: 12,
+    borderRadius: 14,
     borderWidth: 1,
-    borderColor: COLORS.cardBorder,
+    borderColor: COLORS.border,
     overflow: "hidden",
-    alignItems: "center",
-    paddingRight: 12,
-    elevation: 4,
+    elevation: 2,
     shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.4,
-    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.3,
+    shadowRadius: 3,
   },
-  orderBadge: {
-    width: 28,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: COLORS.accentGoldDim + "33",
-  },
-  orderText: { color: COLORS.accentGold, fontSize: 13, fontWeight: "bold" },
-  cover: { width: 70, height: 105 },
-  coverPlaceholder: {
-    width: 70, height: 105,
+  accentBar: { height: 3 },
+  body: { flexDirection: "row", alignItems: "center", padding: 12, gap: 12 },
+  orderBadge: { width: 24, alignItems: "center" },
+  orderText: { color: COLORS.gold, fontSize: 13, fontWeight: "700" },
+  cover: { width: 60, height: 85, borderRadius: 6 },
+  coverFallback: {
+    width: 60,
+    height: 85,
+    borderRadius: 6,
     backgroundColor: COLORS.surface,
-    justifyContent: "center", alignItems: "center",
+    justifyContent: "center",
+    alignItems: "center",
   },
-  info: { flex: 1, padding: 14, gap: 6 },
-  title: { color: COLORS.text, fontSize: 15, fontWeight: "bold" },
-  row: { flexDirection: "row", alignItems: "center", gap: 5 },
-  meta: { color: COLORS.subtext, fontSize: 12 },
+  info: { flex: 1, gap: 5 },
+  title: { color: COLORS.text, fontSize: 14, fontWeight: "700" },
+  metaRow: { flexDirection: "row", alignItems: "center", gap: 5 },
+  meta: { color: COLORS.textMuted, fontSize: 12 },
 });

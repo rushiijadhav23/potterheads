@@ -1,16 +1,11 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React from "react";
-import {
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { COLORS } from "../constant/colors";
 import {
+  getHouseIcon,
   getHouseColor,
-  getHouseIconName,
+  getHouseLightColor,
   HOGWARTS_HOUSES,
 } from "../constant/houses";
 
@@ -25,52 +20,66 @@ const HouseChips = ({ selectedHouse, onSelectHouse }: HouseChipsProps) => {
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.container}
+        contentContainerStyle={styles.scrollContent}
       >
-        {/* ── All Chip ── */}
+        {/* ── All ── */}
         <Pressable
-          style={[
-            styles.chip,
-            !selectedHouse && {
-              backgroundColor: COLORS.accentGold,
-              borderColor: COLORS.accentGold,
-            },
-          ]}
           onPress={() => onSelectHouse(null)}
+          style={[styles.chip, !selectedHouse && styles.chipActiveAll]}
         >
-          <MaterialCommunityIcons
-            name="castle"
-            size={14}
-            color={!selectedHouse ? COLORS.background : COLORS.text}
-          />
-          <Text style={[styles.text, !selectedHouse && styles.activeText]}>
+          <View
+            style={[
+              styles.iconCircle,
+              !selectedHouse && { backgroundColor: COLORS.gold + "33" },
+            ]}
+          >
+            <MaterialCommunityIcons
+              name="castle"
+              size={20}
+              color={!selectedHouse ? COLORS.gold : COLORS.textMuted}
+            />
+          </View>
+          <Text
+            style={[styles.chipLabel, !selectedHouse && styles.chipLabelActive]}
+          >
             All
           </Text>
         </Pressable>
 
-        {/* ── House Chips ── */}
+        {/* ── Houses ── */}
         {HOGWARTS_HOUSES.map((house) => {
           const isSelected = selectedHouse === house;
-          const color = getHouseColor(house);
-          const iconName = getHouseIconName(house);
+          const bgColor = getHouseColor(house);
+          const lightColor = getHouseLightColor(house);
+          const iconName = getHouseIcon(house);
 
           return (
             <Pressable
               key={house}
+              onPress={() => onSelectHouse(isSelected ? null : house)}
               style={[
                 styles.chip,
-                isSelected
-                  ? { backgroundColor: color, borderColor: color }
-                  : { backgroundColor: COLORS.card, borderColor: COLORS.border },
+                isSelected && {
+                  backgroundColor: bgColor,
+                  borderColor: lightColor + "66",
+                },
               ]}
-              onPress={() => onSelectHouse(isSelected ? null : house)}
             >
-              <MaterialCommunityIcons
-                name={iconName as any}
-                size={14}
-                color={COLORS.text}
-              />
-              <Text style={[styles.text, isSelected && styles.activeText]}>
+              <View
+                style={[
+                  styles.iconCircle,
+                  isSelected && { backgroundColor: lightColor + "33" },
+                ]}
+              >
+                <MaterialCommunityIcons
+                  name={iconName as any}
+                  size={20}
+                  color={isSelected ? lightColor : COLORS.textMuted}
+                />
+              </View>
+              <Text
+                style={[styles.chipLabel, isSelected && { color: COLORS.text }]}
+              >
                 {house}
               </Text>
             </Pressable>
@@ -84,42 +93,47 @@ const HouseChips = ({ selectedHouse, onSelectHouse }: HouseChipsProps) => {
 export default HouseChips;
 
 const styles = StyleSheet.create({
-  // KEY FIX: wrap in a View with fixed height
-  // this prevents the ScrollView from stretching to fill parent
   wrapper: {
-    height: 56,
-    justifyContent: "center",
+    paddingVertical: 12,
   },
-  container: {
+  scrollContent: {
     paddingHorizontal: 16,
     flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    // NO paddingVertical here — height is controlled by wrapper
+    gap: 10,
+    alignItems: "flex-start",
   },
   chip: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: 20,
+    width: 80,
+    paddingVertical: 10,
+    paddingHorizontal: 6,
+    borderRadius: 14,
     borderWidth: 1,
     borderColor: COLORS.border,
     backgroundColor: COLORS.card,
+    alignItems: "center",
+    justifyContent: "center",
     gap: 6,
-    // KEY FIX: explicitly prevent chip from growing vertically
-    alignSelf: "center",
-    height: 36,
   },
-  text: {
-    color: COLORS.text,
-    fontSize: 13,
+  chipActiveAll: {
+    borderColor: COLORS.gold + "66",
+    backgroundColor: COLORS.surface,
+  },
+  iconCircle: {
+    width: 38,
+    height: 38,
+    borderRadius: 10,
+    backgroundColor: COLORS.surface,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  chipLabel: {
+    color: COLORS.textMuted,
+    fontSize: 11,
     fontWeight: "600",
-    // prevent text from wrapping
-    includeFontPadding: false,
+    textAlign: "center",
+    letterSpacing: 0.2,
   },
-  activeText: {
-    color: COLORS.background,
-    fontWeight: "bold",
+  chipLabelActive: {
+    color: COLORS.gold,
   },
 });

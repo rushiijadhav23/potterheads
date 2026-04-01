@@ -9,61 +9,78 @@ export const HOGWARTS_HOUSES = [
 
 export type HogwartsHouse = typeof HOGWARTS_HOUSES[number];
 
-// MaterialCommunityIcons names for each house
-export const HOUSE_ICON_NAMES: Record<HogwartsHouse, string> = {
-  Gryffindor: 'shield-sword',
-  Slytherin: 'diamond-stone',
-  Hufflepuff: 'flower-tulip',
-  Ravenclaw: 'feather',
-};
-
-export const HOUSE_MOTTO: Record<HogwartsHouse, string> = {
-  Gryffindor: 'Daring, Nerve & Chivalry',
-  Slytherin: 'Ambition, Cunning & Leadership',
-  Hufflepuff: 'Patience, Loyalty & Hard Work',
-  Ravenclaw: 'Wit, Wisdom & Learning',
+export const HOUSE_DATA: Record<HogwartsHouse, {
+  color: string;
+  lightColor: string;
+  icon: string;
+  motto: string;
+}> = {
+  Gryffindor: {
+    color: COLORS.gryffindor,
+    lightColor: COLORS.gryffindorLight,
+    icon: 'shield-sword',
+    motto: 'Brave at heart',
+  },
+  Slytherin: {
+    color: COLORS.slytherin,
+    lightColor: COLORS.slytherinLight,
+    icon: 'diamond-stone',
+    motto: 'Ambitious & cunning',
+  },
+  Hufflepuff: {
+    color: COLORS.hufflepuff,
+    lightColor: COLORS.hufflepuffLight,
+    icon: 'flower-tulip',
+    motto: 'Just & loyal',
+  },
+  Ravenclaw: {
+    color: COLORS.ravenclaw,
+    lightColor: COLORS.ravenclawLight,
+    icon: 'feather',
+    motto: 'Wit & wisdom',
+  },
 };
 
 export const getHouseColor = (house: string | null): string => {
-  if (!house) return COLORS.cardBorder;
-  const normalized = house.toLowerCase();
-  if (normalized.includes('gryffindor')) return COLORS.gryffindor;
-  if (normalized.includes('slytherin')) return COLORS.slytherin;
-  if (normalized.includes('hufflepuff')) return COLORS.hufflepuff;
-  if (normalized.includes('ravenclaw')) return COLORS.ravenclaw;
-  return COLORS.cardBorder;
+  if (!house) return COLORS.border;
+  const h = house.toLowerCase();
+  if (h.includes('gryffindor')) return COLORS.gryffindor;
+  if (h.includes('slytherin'))  return COLORS.slytherin;
+  if (h.includes('hufflepuff')) return COLORS.hufflepuff;
+  if (h.includes('ravenclaw'))  return COLORS.ravenclaw;
+  return COLORS.border;
 };
 
-export const getHouseAccent = (house: string | null): string => {
-  if (!house) return COLORS.accentGold;
-  const normalized = house.toLowerCase();
-  if (normalized.includes('gryffindor')) return COLORS.gryffindorAccent;
-  if (normalized.includes('slytherin')) return COLORS.slytherinAccent;
-  if (normalized.includes('hufflepuff')) return COLORS.hufflepuffAccent;
-  if (normalized.includes('ravenclaw')) return COLORS.ravenclawAccent;
-  return COLORS.accentGold;
+export const getHouseLightColor = (house: string | null): string => {
+  if (!house) return COLORS.gold;
+  const h = house.toLowerCase();
+  if (h.includes('gryffindor')) return COLORS.gryffindorLight;
+  if (h.includes('slytherin'))  return COLORS.slytherinLight;
+  if (h.includes('hufflepuff')) return COLORS.hufflepuffLight;
+  if (h.includes('ravenclaw'))  return COLORS.ravenclawLight;
+  return COLORS.gold;
 };
 
-export const getHouseIconName = (house: string | null): string => {
+export const getHouseIcon = (house: string | null): string => {
   if (!house) return 'castle';
-  const normalized = house.toLowerCase();
-  if (normalized.includes('gryffindor')) return 'shield-sword';       // brave & chivalrous
-  if (normalized.includes('slytherin')) return 'diamond-stone';       // cunning & ambitious
-  if (normalized.includes('hufflepuff')) return 'flower-tulip';       // loyal & patient
-  if (normalized.includes('ravenclaw')) return 'feather';             // wise & witty
+  const h = house.toLowerCase();
+  if (h.includes('gryffindor')) return 'shield-sword';
+  if (h.includes('slytherin'))  return 'diamond-stone';
+  if (h.includes('hufflepuff')) return 'flower-tulip';
+  if (h.includes('ravenclaw'))  return 'feather';
   return 'castle';
 };
 
 export const getLightColor = (light: string | null): string => {
-  if (!light) return COLORS.subtext;
-  const normalized = light.toLowerCase();
-  if (normalized.includes('blue')) return COLORS.blue;
-  if (normalized.includes('red')) return COLORS.red;
-  if (normalized.includes('green')) return COLORS.green;
-  if (normalized.includes('purple')) return COLORS.purple;
-  if (normalized.includes('white') || normalized.includes('silver')) return COLORS.silver;
-  if (normalized.includes('gold') || normalized.includes('yellow')) return COLORS.gold;
-  if (normalized.includes('orange')) return COLORS.orange;
-  if (normalized.includes('pink')) return COLORS.pink;
-  return COLORS.accentGold;
+  if (!light) return COLORS.textMuted;
+  const l = light.toLowerCase();
+  if (l.includes('blue'))                       return COLORS.blue;
+  if (l.includes('red'))                        return COLORS.red;
+  if (l.includes('green'))                      return COLORS.greenLight;
+  if (l.includes('purple') || l.includes('violet')) return COLORS.purple;
+  if (l.includes('white') || l.includes('silver'))  return COLORS.silver;
+  if (l.includes('gold')  || l.includes('yellow'))  return COLORS.gold;
+  if (l.includes('orange'))                     return COLORS.orange;
+  if (l.includes('pink'))                       return COLORS.pink;
+  return COLORS.gold;
 };

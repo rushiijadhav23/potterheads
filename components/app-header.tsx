@@ -19,29 +19,51 @@ interface AppHeaderProps {
   rightAction?: React.ReactNode;
 }
 
-const AppHeader = ({ title, subtitle, showBack = false, rightAction }: AppHeaderProps) => {
+const AppHeader = ({
+  title,
+  subtitle,
+  showBack = false,
+  rightAction,
+}: AppHeaderProps) => {
   const navigation = useNavigation();
 
   return (
     <View style={styles.container}>
       <SafeAreaView>
-        <View style={styles.content}>
+        <View style={styles.row}>
+          {/* Left */}
           {showBack ? (
-            <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
-              <Ionicons name="arrow-back" size={24} color={COLORS.accentGold} />
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={styles.iconBtn}
+              activeOpacity={0.7}
+            >
+              <Ionicons name="arrow-back" size={22} color={COLORS.gold} />
             </TouchableOpacity>
           ) : (
-            <View style={styles.logoMark}>
-              <Ionicons name="flash" size={20} color={COLORS.accentGold} />
+            <View style={styles.logoBtn}>
+              <Ionicons name="leaf" size={18} color={COLORS.gold} />
             </View>
           )}
 
+          {/* Title */}
           <View style={styles.titleBlock}>
-            <Text style={styles.title}>{title}</Text>
-            {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
+            <Text style={styles.title} numberOfLines={1}>
+              {title}
+            </Text>
+            {subtitle ? (
+              <Text style={styles.subtitle} numberOfLines={1}>
+                {subtitle}
+              </Text>
+            ) : null}
           </View>
 
-          {rightAction ? <View>{rightAction}</View> : <View style={styles.placeholder} />}
+          {/* Right */}
+          {rightAction ? (
+            <View>{rightAction}</View>
+          ) : (
+            <View style={styles.iconBtn} />
+          )}
         </View>
       </SafeAreaView>
     </View>
@@ -55,26 +77,26 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.background,
     paddingTop: Platform.OS === "android" ? RNStatusBar.currentHeight : 0,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.cardBorder,
+    borderBottomColor: COLORS.border,
   },
-  content: {
-    height: 60,
+  row: {
+    height: 58,
     paddingHorizontal: 16,
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
   },
-  logoMark: {
+  logoBtn: {
     width: 36,
     height: 36,
-    borderRadius: 18,
-    backgroundColor: COLORS.card,
+    borderRadius: 10,
+    backgroundColor: COLORS.surface,
     borderWidth: 1,
-    borderColor: COLORS.accentGoldDim,
+    borderColor: COLORS.border,
     justifyContent: "center",
     alignItems: "center",
   },
-  backBtn: {
+  iconBtn: {
     width: 36,
     height: 36,
     justifyContent: "center",
@@ -86,15 +108,13 @@ const styles = StyleSheet.create({
   title: {
     color: COLORS.text,
     fontSize: 20,
-    fontWeight: "bold",
-    letterSpacing: 0.5,
+    fontWeight: "700",
+    letterSpacing: 0.3,
   },
   subtitle: {
-    color: COLORS.subtext,
+    color: COLORS.textMuted,
     fontSize: 11,
     marginTop: 1,
-  },
-  placeholder: {
-    width: 36,
+    letterSpacing: 0.2,
   },
 });

@@ -2,7 +2,11 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { COLORS } from "../constant/colors";
-import { getHouseColor, getHouseIconName } from "../constant/houses";
+import {
+  getHouseColor,
+  getHouseLightColor,
+  getHouseIcon,
+} from "../constant/houses";
 
 interface HouseBadgeProps {
   house: string | null;
@@ -11,50 +15,56 @@ interface HouseBadgeProps {
 
 export const HouseBadge = ({ house, size = "small" }: HouseBadgeProps) => {
   if (!house) return null;
-
   const bg = getHouseColor(house);
-  const iconName = getHouseIconName(house);
+  const light = getHouseLightColor(house);
+  const icon = getHouseIcon(house);
   const isLarge = size === "large";
 
   return (
     <View
       style={[
-        styles.container,
-        { backgroundColor: bg },
-        isLarge && styles.large,
+        styles.badge,
+        { backgroundColor: bg, borderColor: light + "55" },
+        isLarge && styles.badgeLarge,
       ]}
     >
       <MaterialCommunityIcons
-        name={iconName as any}
-        size={isLarge ? 16 : 11}
-        color={COLORS.text}
+        name={icon as any}
+        size={isLarge ? 14 : 11}
+        color={light}
       />
-      <Text style={[styles.text, isLarge && styles.textLarge]}>{house}</Text>
+      <Text
+        style={[styles.label, { color: light }, isLarge && styles.labelLarge]}
+      >
+        {house}
+      </Text>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
+  badge: {
     flexDirection: "row",
     alignItems: "center",
+    gap: 4,
     paddingHorizontal: 10,
     paddingVertical: 4,
-    borderRadius: 20,
-    gap: 5,
+    borderRadius: 8,
+    borderWidth: 1,
     alignSelf: "flex-start",
   },
-  large: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
+  badgeLarge: {
+    paddingHorizontal: 14,
+    paddingVertical: 7,
+    borderRadius: 10,
+    gap: 6,
   },
-  text: {
-    color: COLORS.text,
+  label: {
     fontSize: 11,
-    fontWeight: "bold",
-    letterSpacing: 0.5,
+    fontWeight: "700",
+    letterSpacing: 0.4,
   },
-  textLarge: {
-    fontSize: 15,
+  labelLarge: {
+    fontSize: 14,
   },
 });

@@ -1,4 +1,4 @@
-import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Spell } from "../api/potter";
@@ -15,24 +15,52 @@ const SpellCard = ({ spell, onPress }: SpellCardProps) => {
   const lightColor = getLightColor(light);
 
   return (
-    <TouchableOpacity style={styles.card} onPress={() => onPress(spell)} activeOpacity={0.75}>
-      <View style={[styles.glowDot, { backgroundColor: lightColor }]} />
-      <View style={styles.content}>
-        <View style={styles.top}>
-          <Text style={styles.name} numberOfLines={1}>{name}</Text>
-          {incantation ? (
-            <Text style={[styles.incantation, { color: lightColor }]}>"{incantation}"</Text>
+    <TouchableOpacity
+      style={styles.card}
+      onPress={() => onPress(spell)}
+      activeOpacity={0.8}
+    >
+      <View style={[styles.glowBar, { backgroundColor: lightColor }]} />
+      <View style={styles.body}>
+        <View style={[styles.iconBox, { backgroundColor: lightColor + "22" }]}>
+          <MaterialCommunityIcons
+            name="auto-fix"
+            size={22}
+            color={lightColor}
+          />
+        </View>
+        <View style={styles.info}>
+          <View style={styles.topRow}>
+            <Text style={styles.name} numberOfLines={1}>
+              {name}
+            </Text>
+            {incantation ? (
+              <Text
+                style={[styles.incantation, { color: lightColor }]}
+                numberOfLines={1}
+              >
+                "{incantation}"
+              </Text>
+            ) : null}
+          </View>
+          {effect ? (
+            <Text style={styles.effect} numberOfLines={2}>
+              {effect}
+            </Text>
+          ) : null}
+          {category ? (
+            <View style={styles.categoryRow}>
+              <MaterialCommunityIcons
+                name="tag-outline"
+                size={10}
+                color={COLORS.textDim}
+              />
+              <Text style={styles.category}>{category}</Text>
+            </View>
           ) : null}
         </View>
-        {effect ? <Text style={styles.effect} numberOfLines={2}>{effect}</Text> : null}
-        {category ? (
-          <View style={styles.row}>
-            <MaterialCommunityIcons name="tag-outline" size={11} color={COLORS.subtext} />
-            <Text style={styles.category}>{category}</Text>
-          </View>
-        ) : null}
+        <Ionicons name="chevron-forward" size={16} color={COLORS.textDim} />
       </View>
-      <MaterialCommunityIcons name="chevron-right" size={20} color={COLORS.cardBorder} />
     </TouchableOpacity>
   );
 };
@@ -42,30 +70,61 @@ export default SpellCard;
 const styles = StyleSheet.create({
   card: {
     backgroundColor: COLORS.card,
-    borderRadius: 12,
-    marginBottom: 10,
+    borderRadius: 14,
     borderWidth: 1,
-    borderColor: COLORS.cardBorder,
+    borderColor: COLORS.border,
+    marginBottom: 10,
+    overflow: "hidden",
+    elevation: 2,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.3,
+    shadowRadius: 3,
+  },
+  glowBar: { height: 3 },
+  body: {
     flexDirection: "row",
     alignItems: "center",
-    padding: 14,
+    padding: 12,
     gap: 12,
-    elevation: 3,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
   },
-  glowDot: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
+  iconBox: {
+    width: 44,
+    height: 44,
+    borderRadius: 10,
+    justifyContent: "center",
+    alignItems: "center",
   },
-  content: { flex: 1, gap: 4 },
-  top: { flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" },
-  name: { color: COLORS.text, fontSize: 15, fontWeight: "bold" },
-  incantation: { fontSize: 12, fontStyle: "italic" },
-  effect: { color: COLORS.subtext, fontSize: 12, lineHeight: 17 },
-  row: { flexDirection: "row", alignItems: "center", gap: 4 },
-  category: { color: COLORS.subtext, fontSize: 11 },
+  info: { flex: 1, gap: 4 },
+  topRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    flexWrap: "wrap",
+  },
+  name: {
+    color: COLORS.text,
+    fontSize: 14,
+    fontWeight: "700",
+  },
+  incantation: {
+    fontSize: 12,
+    fontStyle: "italic",
+  },
+  effect: {
+    color: COLORS.textMuted,
+    fontSize: 12,
+    lineHeight: 17,
+  },
+  categoryRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    marginTop: 2,
+  },
+  category: {
+    color: COLORS.textDim,
+    fontSize: 10,
+    letterSpacing: 0.3,
+  },
 });

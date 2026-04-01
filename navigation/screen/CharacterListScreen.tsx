@@ -1,6 +1,6 @@
 import { useNavigation } from "@react-navigation/native";
 import { StatusBar } from "expo-status-bar";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
@@ -17,45 +17,37 @@ import { COLORS } from "../../constant/colors";
 
 const CharacterListScreen = () => {
   const navigation = useNavigation<any>();
-  const [characters, setCharacters] = useState<Character[]>([]);
+  const [data, setData] = useState<Character[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const [search, setSearch] = useState("");
-  const [selectedHouse, setSelectedHouse] = useState<string | null>(null);
-  const [searchTimeout, setSearchTimeout] = useState<any>(null);
+  const [house, setHouse] = useState<string | null>(null);
+  const searchTimer = useRef<any>(null);
 
   useEffect(() => {
-    fetchCharacters(1, true);
-  }, [selectedHouse]);
+    fetch(1, true);
+  }, [house]);
 
   useEffect(() => {
-    if (searchTimeout) clearTimeout(searchTimeout);
-    const t = setTimeout(() => fetchCharacters(1, true), 500);
-    setSearchTimeout(t);
+    clearTimeout(searchTimer.current);
+    searchTimer.current = setTimeout(() => fetch(1, true), 500);
   }, [search]);
 
-  const fetchCharacters = async (pageNum: number, reset: boolean) => {
-    if (reset) setLoading(true);
-    else setLoadingMore(true);
-
+  const fetch = async (pageNum: number, reset: boolean) => {
+    reset ? setLoading(true) : setLoadingMore(true);
     try {
-      const data = await getCharacters(pageNum, 20, search, selectedHouse ?? "");
-      const newData = data.data;
-      setCharacters(reset ? newData : (prev) => [...prev, ...newData]);
+      const res = await getCharacters(pageNum, 20, search, house ?? "");
+      setData(reset ? res.data : (prev) => [...prev, ...res.data]);
       setPage(pageNum);
-      setHasMore(data.meta.pagination.next !== null);
+      setHasMore(res.meta.pagination.next !== null);
     } catch (e) {
       console.error(e);
     } finally {
       setLoading(false);
       setLoadingMore(false);
     }
-  };
-
-  const loadMore = () => {
-    if (!loadingMore && hasMore) fetchCharacters(page + 1, false);
   };
 
   return (
@@ -72,32 +64,46 @@ const CharacterListScreen = () => {
         />
       </View>
 
-      <HouseChips selectedHouse={selectedHouse} onSelectHouse={(h) => { setSelectedHouse(h); }} />
+      <HouseChips
+        selectedHouse={house}
+        onSelectHouse={(h) => {
+          setHouse(h);
+        }}
+      />
 
       {loading ? (
         <View style={styles.center}>
-          <ActivityIndicator size="large" color={COLORS.accentGold} />
+          <ActivityIndicator size="large" color={COLORS.gold} />
           <Text style={styles.loadingText}>Summoning characters...</Text>
         </View>
       ) : (
         <FlatList
-          data={characters}
+          data={data}
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => (
             <CharacterCard
               character={item}
-              onPress={(c) => navigation.navigate("CharacterDetail", { character: c })}
+              onPress={(c) =>
+                navigation.navigate("CharacterDetail", { character: c })
+              }
             />
           )}
           contentContainerStyle={styles.list}
-          onEndReached={loadMore}
+          onEndReached={() => {
+            if (!loadingMore && hasMore) fetch(page + 1, false);
+          }}
           onEndReachedThreshold={0.5}
           ListFooterComponent={
-            loadingMore ? <ActivityIndicator color={COLORS.accentGold} style={{ marginVertical: 12 }} /> : null
+            loadingMore ? (
+              <ActivityIndicator
+                color={COLORS.gold}
+                style={{ marginVertical: 16 }}
+              />
+            ) : null
           }
           ListEmptyComponent={
             <View style={styles.center}>
-              <Text style={styles.emptyText}>🧙 No characters found</Text>
+              <Text style={styles.emptyText}>No characters found</Text>
             </View>
           }
         />
@@ -110,9 +116,15 @@ export default CharacterListScreen;
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.background },
-  searchBox: { padding: 16, paddingBottom: 0 },
+  searchBox: { paddingHorizontal: 16, paddingTop: 14, paddingBottom: 4 },
   list: { padding: 16, paddingTop: 8 },
-  center: { flex: 1, justifyContent: "center", alignItems: "center", gap: 10 },
-  loadingText: { color: COLORS.subtext, fontSize: 13, fontStyle: "italic" },
-  emptyText: { color: COLORS.subtext, fontSize: 15 },
+  center: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 10,
+    paddingTop: 60,
+  },
+  loadingText: { color: COLORS.textMuted, fontSize: 13, fontStyle: "italic" },
+  emptyText: { color: COLORS.textMuted, fontSize: 14 },
 });

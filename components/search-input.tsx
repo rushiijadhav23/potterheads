@@ -1,6 +1,12 @@
 import { Ionicons } from "@expo/vector-icons";
 import React from "react";
-import { StyleSheet, TextInput, TextInputProps, TouchableOpacity, View } from "react-native";
+import {
+  StyleSheet,
+  TextInput,
+  TextInputProps,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { COLORS } from "../constant/colors";
 
 interface SearchInputProps extends TextInputProps {
@@ -10,16 +16,19 @@ interface SearchInputProps extends TextInputProps {
 const SearchInput = ({ onClear, style, ...props }: SearchInputProps) => {
   return (
     <View style={styles.container}>
-      <Ionicons name="search" size={18} color={COLORS.accentGoldDim} style={styles.icon} />
+      <Ionicons name="search-outline" size={17} color={COLORS.textMuted} />
       <TextInput
         style={[styles.input, style]}
-        placeholderTextColor={COLORS.subtext}
-        selectionColor={COLORS.accentGold}
+        placeholderTextColor={COLORS.textMuted}
+        selectionColor={COLORS.gold}
         {...props}
       />
       {props.value ? (
-        <TouchableOpacity onPress={onClear}>
-          <Ionicons name="close-circle" size={18} color={COLORS.subtext} />
+        <TouchableOpacity
+          onPress={onClear}
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+        >
+          <Ionicons name="close-circle" size={17} color={COLORS.textMuted} />
         </TouchableOpacity>
       ) : null}
     </View>
@@ -32,19 +41,18 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: COLORS.card,
+    backgroundColor: COLORS.surface,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: COLORS.cardBorder,
-    paddingHorizontal: 12,
-    height: 48,
-    gap: 8,
+    borderColor: COLORS.border,
+    paddingHorizontal: 14,
+    height: 46,
+    gap: 10,
   },
-  icon: {},
   input: {
     flex: 1,
     color: COLORS.text,
-    fontSize: 15,
+    fontSize: 14,
     height: "100%",
   },
 });

@@ -13,14 +13,8 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import {
-  Character,
-  getCharacters,
-  getSpells,
-  Spell,
-} from "../../api/potter";
+import { Character, getCharacters, getSpells, Spell } from "../../api/potter";
 import { COLORS } from "../../constant/colors";
-import CharacterCard from "../../components/character-card";
 
 const QUOTES = [
   "It does not do to dwell on dreams and forget to live.",
@@ -30,75 +24,93 @@ const QUOTES = [
   "It is our choices that show what we truly are.",
 ];
 
+const NAV_TILES = [
+  {
+    label: "Characters",
+    icon: "account-group",
+    tab: "Characters",
+    color: COLORS.gryffindorLight,
+  },
+  { label: "Spells", icon: "auto-fix", tab: "Spells", color: COLORS.blue },
+  {
+    label: "Potions",
+    icon: "bottle-tonic",
+    tab: "Potions",
+    color: COLORS.greenLight,
+  },
+  { label: "Movies", icon: "film", tab: "Movies", color: COLORS.gold },
+  {
+    label: "Books",
+    icon: "book-open-variant",
+    tab: "Books",
+    color: COLORS.purple,
+  },
+];
+
 const HomeScreen = () => {
   const navigation = useNavigation<any>();
-  const [featuredChars, setFeaturedChars] = useState<Character[]>([]);
-  const [featuredSpells, setFeaturedSpells] = useState<Spell[]>([]);
+  const [characters, setCharacters] = useState<Character[]>([]);
+  const [spells, setSpells] = useState<Spell[]>([]);
   const [loading, setLoading] = useState(true);
   const [quote] = useState(QUOTES[Math.floor(Math.random() * QUOTES.length)]);
 
   useEffect(() => {
-    fetchFeatured();
+    Promise.all([getCharacters(1, 6), getSpells(1, 4)])
+      .then(([c, s]) => {
+        setCharacters(c.data);
+        setSpells(s.data);
+      })
+      .catch(console.error)
+      .finally(() => setLoading(false));
   }, []);
-
-  const fetchFeatured = async () => {
-    try {
-      const [chars, spells] = await Promise.all([
-        getCharacters(1, 6),
-        getSpells(1, 5),
-      ]);
-      setFeaturedChars(chars.data);
-      setFeaturedSpells(spells.data);
-    } catch (e) {
-      console.error(e);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   return (
     <View style={styles.container}>
       <StatusBar style="light" />
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView style={{ flex: 1 }}>
         <ScrollView showsVerticalScrollIndicator={false}>
-
           {/* ── Header ── */}
           <View style={styles.header}>
             <View>
-              <Text style={styles.greeting}>⚡ Welcome to</Text>
-              <Text style={styles.appTitle}>The Wizarding World</Text>
+              <Text style={styles.headerSub}>⚡ Welcome to</Text>
+              <Text style={styles.headerTitle}>The Wizarding World</Text>
             </View>
-            <View style={styles.crest}>
-              <MaterialCommunityIcons name="shield-star" size={36} color={COLORS.accentGold} />
+            <View style={styles.crestBox}>
+              <MaterialCommunityIcons
+                name="shield-star"
+                size={30}
+                color={COLORS.gold}
+              />
             </View>
           </View>
 
-          {/* ── Quote Banner ── */}
-          <View style={styles.quoteBanner}>
-            <MaterialCommunityIcons name="format-quote-open" size={20} color={COLORS.accentGoldDim} />
+          {/* ── Quote ── */}
+          <View style={styles.quoteBox}>
+            <Ionicons name="leaf" size={14} color={COLORS.goldDim} />
             <Text style={styles.quoteText}>{quote}</Text>
           </View>
 
-          {/* ── Quick Nav Tiles ── */}
-          <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>Explore</Text>
-          </View>
-          <View style={styles.tilesGrid}>
-            {[
-              { label: "Characters", icon: "people", screen: "Characters", color: COLORS.gryffindor },
-              { label: "Spells", icon: "sparkles", screen: "Spells", color: COLORS.accentPurple },
-              { label: "Potions", icon: "flask", screen: "Potions", color: COLORS.slytherin },
-              { label: "Movies", icon: "film", screen: "Movies", color: COLORS.accentRed },
-              { label: "Books", icon: "book", screen: "Books", color: COLORS.hufflepuff },
-            ].map((tile) => (
+          {/* ── Nav Tiles ── */}
+          <Text style={styles.sectionTitle}>Explore</Text>
+          <View style={styles.tilesRow}>
+            {NAV_TILES.map((tile) => (
               <TouchableOpacity
                 key={tile.label}
-                style={[styles.tile, { borderColor: tile.color + "66" }]}
-                onPress={() => navigation.navigate(tile.screen)}
+                style={[styles.tile, { borderColor: tile.color + "44" }]}
+                onPress={() => navigation.navigate(tile.tab)}
                 activeOpacity={0.75}
               >
-                <View style={[styles.tileIcon, { backgroundColor: tile.color + "33" }]}>
-                  <Ionicons name={tile.icon as any} size={24} color={tile.color} />
+                <View
+                  style={[
+                    styles.tileIcon,
+                    { backgroundColor: tile.color + "22" },
+                  ]}
+                >
+                  <MaterialCommunityIcons
+                    name={tile.icon as any}
+                    size={22}
+                    color={tile.color}
+                  />
                 </View>
                 <Text style={styles.tileLabel}>{tile.label}</Text>
               </TouchableOpacity>
@@ -106,46 +118,55 @@ const HomeScreen = () => {
           </View>
 
           {/* ── Featured Characters ── */}
-          <View style={styles.sectionHeader}>
+          <View style={styles.sectionRow}>
             <Text style={styles.sectionTitle}>Characters</Text>
             <TouchableOpacity onPress={() => navigation.navigate("Characters")}>
-              <Text style={styles.seeAll}>See all →</Text>
+              <Text style={styles.seeAll}>See all</Text>
             </TouchableOpacity>
           </View>
 
           {loading ? (
-            <ActivityIndicator color={COLORS.accentGold} style={{ marginVertical: 20 }} />
+            <ActivityIndicator
+              color={COLORS.gold}
+              style={{ marginVertical: 20 }}
+            />
           ) : (
             <FlatList
-              data={featuredChars}
-              keyExtractor={(item) => item.id}
+              data={characters}
+              keyExtractor={(i) => i.id}
               horizontal
               showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.horizontalList}
+              contentContainerStyle={styles.hList}
               renderItem={({ item }) => (
                 <TouchableOpacity
-                  style={styles.featuredCard}
-                  onPress={() => navigation.navigate("CharacterDetail", { character: item })}
+                  style={styles.charCard}
+                  onPress={() =>
+                    navigation.navigate("CharacterDetail", { character: item })
+                  }
                   activeOpacity={0.8}
                 >
                   {item.attributes.image ? (
                     <Image
                       source={{ uri: item.attributes.image }}
-                      style={styles.featuredImage}
+                      style={styles.charImage}
                       resizeMode="cover"
                     />
                   ) : (
-                    <View style={styles.featuredPlaceholder}>
-                      <MaterialCommunityIcons name="wizard-hat" size={40} color={COLORS.accentGoldDim} />
+                    <View style={styles.charPlaceholder}>
+                      <MaterialCommunityIcons
+                        name="wizard-hat"
+                        size={32}
+                        color={COLORS.goldDim}
+                      />
                     </View>
                   )}
-                  <View style={styles.featuredInfo}>
-                    <Text style={styles.featuredName} numberOfLines={1}>
+                  <View style={styles.charInfo}>
+                    <Text style={styles.charName} numberOfLines={1}>
                       {item.attributes.name}
                     </Text>
                     {item.attributes.house ? (
-                      <Text style={styles.featuredHouse} numberOfLines={1}>
-                        🏰 {item.attributes.house}
+                      <Text style={styles.charHouse} numberOfLines={1}>
+                        {item.attributes.house}
                       </Text>
                     ) : null}
                   </View>
@@ -155,32 +176,47 @@ const HomeScreen = () => {
           )}
 
           {/* ── Featured Spells ── */}
-          <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>✨ Spells of the Day</Text>
+          <View style={styles.sectionRow}>
+            <Text style={styles.sectionTitle}>✨ Spells</Text>
             <TouchableOpacity onPress={() => navigation.navigate("Spells")}>
-              <Text style={styles.seeAll}>See all →</Text>
+              <Text style={styles.seeAll}>See all</Text>
             </TouchableOpacity>
           </View>
 
           {loading ? (
-            <ActivityIndicator color={COLORS.accentGold} style={{ marginVertical: 20 }} />
+            <ActivityIndicator
+              color={COLORS.gold}
+              style={{ marginVertical: 20 }}
+            />
           ) : (
-            <View style={styles.spellsList}>
-              {featuredSpells.map((spell) => (
+            <View style={styles.spellsBox}>
+              {spells.map((spell) => (
                 <TouchableOpacity
                   key={spell.id}
                   style={styles.spellRow}
                   onPress={() => navigation.navigate("SpellDetail", { spell })}
-                  activeOpacity={0.75}
+                  activeOpacity={0.8}
                 >
-                  <MaterialCommunityIcons name="auto-fix" size={16} color={COLORS.accentGold} />
+                  <MaterialCommunityIcons
+                    name="auto-fix"
+                    size={15}
+                    color={COLORS.gold}
+                  />
                   <View style={{ flex: 1 }}>
-                    <Text style={styles.spellName}>{spell.attributes.name}</Text>
+                    <Text style={styles.spellName}>
+                      {spell.attributes.name}
+                    </Text>
                     {spell.attributes.incantation ? (
-                      <Text style={styles.spellIncantation}>"{spell.attributes.incantation}"</Text>
+                      <Text style={styles.spellIncant}>
+                        "{spell.attributes.incantation}"
+                      </Text>
                     ) : null}
                   </View>
-                  <Ionicons name="chevron-forward" size={16} color={COLORS.cardBorder} />
+                  <Ionicons
+                    name="chevron-forward"
+                    size={14}
+                    color={COLORS.textDim}
+                  />
                 </TouchableOpacity>
               ))}
             </View>
@@ -197,7 +233,6 @@ export default HomeScreen;
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.background },
-  safeArea: { flex: 1 },
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -206,42 +241,46 @@ const styles = StyleSheet.create({
     paddingTop: 20,
     paddingBottom: 16,
   },
-  greeting: { color: COLORS.subtext, fontSize: 13, letterSpacing: 0.5 },
-  appTitle: {
-    color: COLORS.accentGold,
-    fontSize: 24,
-    fontWeight: "bold",
-    letterSpacing: 0.5,
+  headerSub: { color: COLORS.textMuted, fontSize: 12, letterSpacing: 0.4 },
+  headerTitle: {
+    color: COLORS.gold,
+    fontSize: 22,
+    fontWeight: "800",
+    letterSpacing: 0.3,
+    marginTop: 2,
   },
-  crest: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+  crestBox: {
+    width: 50,
+    height: 50,
+    borderRadius: 12,
     backgroundColor: COLORS.card,
     borderWidth: 1,
-    borderColor: COLORS.accentGoldDim,
+    borderColor: COLORS.border,
     justifyContent: "center",
     alignItems: "center",
   },
-  quoteBanner: {
+  quoteBox: {
     marginHorizontal: 16,
     marginBottom: 24,
     backgroundColor: COLORS.card,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: COLORS.cardBorder,
+    borderColor: COLORS.border,
     borderLeftWidth: 3,
-    borderLeftColor: COLORS.accentGold,
+    borderLeftColor: COLORS.gold,
     padding: 14,
-    gap: 6,
+    flexDirection: "row",
+    gap: 10,
+    alignItems: "flex-start",
   },
   quoteText: {
-    color: COLORS.text,
+    color: COLORS.textMuted,
     fontSize: 13,
     fontStyle: "italic",
     lineHeight: 20,
+    flex: 1,
   },
-  sectionHeader: {
+  sectionRow: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
@@ -250,12 +289,13 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     color: COLORS.text,
-    fontSize: 17,
-    fontWeight: "bold",
-    letterSpacing: 0.3,
+    fontSize: 16,
+    fontWeight: "700",
+    paddingHorizontal: 16,
+    marginBottom: 12,
   },
-  seeAll: { color: COLORS.accentGold, fontSize: 13 },
-  tilesGrid: {
+  seeAll: { color: COLORS.gold, fontSize: 13 },
+  tilesRow: {
     flexDirection: "row",
     flexWrap: "wrap",
     paddingHorizontal: 12,
@@ -263,7 +303,7 @@ const styles = StyleSheet.create({
     marginBottom: 28,
   },
   tile: {
-    width: "18%",
+    width: "17.5%",
     aspectRatio: 0.85,
     backgroundColor: COLORS.card,
     borderRadius: 12,
@@ -274,47 +314,52 @@ const styles = StyleSheet.create({
     padding: 6,
   },
   tileIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 10,
+    width: 38,
+    height: 38,
+    borderRadius: 9,
     justifyContent: "center",
     alignItems: "center",
   },
-  tileLabel: { color: COLORS.subtext, fontSize: 10, textAlign: "center" },
-  horizontalList: { paddingHorizontal: 16, gap: 12, marginBottom: 28 },
-  featuredCard: {
-    width: 120,
+  tileLabel: {
+    color: COLORS.textMuted,
+    fontSize: 9,
+    textAlign: "center",
+    fontWeight: "600",
+  },
+  hList: { paddingHorizontal: 16, gap: 10, marginBottom: 28 },
+  charCard: {
+    width: 110,
     backgroundColor: COLORS.card,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: COLORS.cardBorder,
+    borderColor: COLORS.border,
     overflow: "hidden",
   },
-  featuredImage: { width: 120, height: 130 },
-  featuredPlaceholder: {
-    width: 120,
-    height: 130,
+  charImage: { width: 110, height: 120 },
+  charPlaceholder: {
+    width: 110,
+    height: 120,
     backgroundColor: COLORS.surface,
     justifyContent: "center",
     alignItems: "center",
   },
-  featuredInfo: { padding: 8 },
-  featuredName: { color: COLORS.text, fontSize: 12, fontWeight: "bold" },
-  featuredHouse: { color: COLORS.subtext, fontSize: 10, marginTop: 2 },
-  spellsList: { paddingHorizontal: 16, gap: 8, marginBottom: 16 },
+  charInfo: { padding: 8, gap: 3 },
+  charName: { color: COLORS.text, fontSize: 11, fontWeight: "700" },
+  charHouse: { color: COLORS.textMuted, fontSize: 10 },
+  spellsBox: { marginHorizontal: 16, gap: 8, marginBottom: 16 },
   spellRow: {
     flexDirection: "row",
     alignItems: "center",
     backgroundColor: COLORS.card,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: COLORS.cardBorder,
+    borderColor: COLORS.border,
     padding: 12,
     gap: 10,
   },
-  spellName: { color: COLORS.text, fontSize: 14, fontWeight: "600" },
-  spellIncantation: {
-    color: COLORS.accentGoldDim,
+  spellName: { color: COLORS.text, fontSize: 13, fontWeight: "600" },
+  spellIncant: {
+    color: COLORS.goldDim,
     fontSize: 11,
     fontStyle: "italic",
     marginTop: 2,
