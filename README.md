@@ -2,8 +2,6 @@
 
 A Harry Potter fan app built with **React Native + Expo** that lets you explore the entire Wizarding World - characters, spells, potions, movies, and books - with the help of [PotterDB API](https://api.potterdb.com).
 
----
-
 ## ✨ Features
 
 - **Home Screen** - A dashboard with a rotating Wizarding World quote, quick-navigation tiles, and previews of featured characters and spells.
@@ -218,6 +216,14 @@ npm run web
 "react-native-safe-area-context": "~5.6.2"
 "react-native-screens": "~4.23.0"
 ```
+
+---
+
+## 🎥 Video
+
+A demo walkthrough of the Potterheads app is available in the repository as `potterhead.mp4`.
+
+[Watch the demo video](./potterhead.mp4)
 
 ---
 
