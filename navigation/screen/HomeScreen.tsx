@@ -92,7 +92,7 @@ const HomeScreen = () => {
 
           {/* ── Nav Tiles ── */}
           <Text style={styles.sectionTitle}>Explore</Text>
-          <View style={styles.tilesRow}>
+          <View style={styles.tilesRow}> 
             {NAV_TILES.map((tile) => (
               <TouchableOpacity
                 key={tile.label}
@@ -113,6 +113,7 @@ const HomeScreen = () => {
                   />
                 </View>
                 <Text style={styles.tileLabel}>{tile.label}</Text>
+                {/* <Text style={styles.tileLabel}>{tile.label.length}</Text> */}
               </TouchableOpacity>
             ))}
           </View>
